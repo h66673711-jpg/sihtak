@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#064E3B" />
+  <title>SEHTAK | صحتك — منصة الصحة والتغذية الذكية المجانية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --primary: #064E3B;
+      --primary-hover: #043927;
+      --primary-light: #10B981;
+      --primary-soft: #ECFDF5;
+      --primary-soft-2: #D1FAE5;
+      --accent: #0EA5E9;
+      --warning: #D97706;
+      --warning-soft: #FEF3C7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-soft: #64748B;
+      --border: #E2E8F0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px -4px rgba(6, 78, 59, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-full: 9999px;
+      --font: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+      --sidebar-w: 260px;
+      --header-h: 64px;
+      --bottom-nav-h: 66px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-light: #34D399;
+      --primary-soft: rgba(16, 185, 129, 0.12);
+      --primary-soft-2: rgba(16, 185, 129, 0.22);
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --text: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-soft: #94A3B8;
+      --border: #1E293B;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+      --shadow: 0 4px 20px -2px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 32px -4px rgba(0,0,0,0.45);
+      --warning-soft: rgba(217, 119, 6, 0.18);
+      --danger-soft: rgba(220, 38, 38, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: var(--font); background: var(--bg); color: var(--text); overflow-x: hidden; }
+    body { min-height: 100vh; overflow-x: hidden; background: var(--bg); color: var(--text); line-height: 1.65; transition: background 0.2s, color 0.2s; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: 0.95rem; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    /* Utility */
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .wrap { flex-wrap: wrap; }
+    .grid { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1024px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .text-muted { color: var(--text-muted); }
+    .text-soft { color: var(--text-soft); }
+    .text-primary { color: var(--primary); }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+    .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+    .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.92rem;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(6, 78, 59, 0.22); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--primary-light); color: var(--primary); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-ghost { background: transparent; color: var(--text-muted); padding: 8px 12px; }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-lg { padding: 14px 26px; font-size: 1rem; border-radius: 12px; }
+
+    /* Cards & Badges */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow-sm); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .card-hover:hover { border-color: var(--primary-light); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 600;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .badge-gray { background: var(--surface-2); color: var(--text-muted); }
+    .badge-warn { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Inputs */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.86rem; font-weight: 600; color: var(--text-muted); }
+    .input, .select, .textarea {
+      width: 100%; padding: 10px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary-light); box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .textarea { min-height: 90px; resize: vertical; }
+
+    /* Top Landing Nav */
+    .landing-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); height: var(--header-h);
+    }
+    [data-theme="dark"] .landing-header { background: rgba(17, 24, 39, 0.85); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--primary); }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #064E3B, #10B981); color: #fff;
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .landing-nav-links { display: flex; align-items: center; gap: 18px; }
+    .landing-nav-links a { font-size: 0.92rem; font-weight: 500; color: var(--text-muted); }
+    .landing-nav-links a:hover { color: var(--primary); }
+    @media (max-width: 900px) { .landing-nav-links { display: none; } }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      background: radial-gradient(circle at top right, var(--primary-soft) 0%, transparent 55%), var(--bg);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding: 34px 0 28px; } }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
+    .hero p { font-size: 1.06rem; color: var(--text-muted); margin-top: 14px; max-width: 560px; }
+    .mockup-frame {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 20px; box-shadow: var(--shadow-lg); position: relative;
+    }
+    .mockup-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+    .progress-bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--primary-light)); transition: width 0.4s ease; }
+
+    /* Ad Banner */
+    .ad-banner {
+      border: 1px dashed var(--primary-light); background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+      border-radius: var(--radius); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .ad-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); background: var(--primary-soft-2); padding: 2px 8px; border-radius: 6px; }
+
+    /* App Shell */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); background: var(--surface); border-inline-end: 1px solid var(--border);
+      position: fixed; top: 0; bottom: 0; inset-inline-start: 0; z-index: 35;
+      display: flex; flex-direction: column; padding: 18px 14px; overflow-y: auto;
+    }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; flex: 1; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px;
+      color: var(--text-muted); font-weight: 500; font-size: 0.9rem; transition: all 0.15s;
+    }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .nav-item i, .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .app-main { flex: 1; margin-inline-start: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; }
+    .app-topbar {
+      height: var(--header-h); background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .app-content { padding: 24px; max-width: 1180px; width: 100%; margin: 0 auto; padding-bottom: 92px; }
+    .breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text-soft); margin-bottom: 14px; }
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottom-nav-h);
+      background: var(--surface); border-top: 1px solid var(--border); z-index: 40;
+      justify-content: space-around; align-items: center; padding: 0 6px;
+    }
+    .bottom-nav a {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.72rem; color: var(--text-soft); padding: 6px 8px; border-radius: 10px;
+    }
+    .bottom-nav a.active { color: var(--primary); font-weight: 700; }
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(100%); transition: transform 0.25s ease; }
+      [dir="ltr"] .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+      .app-main { margin-inline-start: 0; }
+      .bottom-nav { display: flex; }
+      .app-content { padding: 16px; padding-bottom: 88px; }
+    }
+
+    /* Admin Shell */
+    .admin-sidebar { background: #0F172A; color: #E2E8F0; border-color: #1E293B; }
+    .admin-sidebar .nav-item { color: #94A3B8; }
+    .admin-sidebar .nav-item:hover { background: #1E293B; color: #fff; }
+    .admin-sidebar .nav-item.active { background: #10B981; color: #fff; }
+
+    /* Food / Recipe Visual Thumb */
+    .thumb {
+      height: 148px; border-radius: 12px; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 14px; color: #fff; position: relative; overflow: hidden;
+    }
+    .thumb-emerald { background: linear-gradient(135deg, #064E3B, #10B981); }
+    .thumb-teal { background: linear-gradient(135deg, #0F766E, #14B8A6); }
+    .thumb-amber { background: linear-gradient(135deg, #92400E, #F59E0B); }
+    .thumb-slate { background: linear-gradient(135deg, #1E293B, #475569); }
+    .thumb-sky { background: linear-gradient(135deg, #0369A1, #38BDF8); }
+
+    /* Chips */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--primary-light); color: var(--primary); }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.dislike.active { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 580px; }
+    th, td { padding: 12px 14px; text-align: start; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: var(--surface-2); font-weight: 600; color: var(--text-muted); }
+    tr:last-child td { border-bottom: none; }
+
+    /* FAQ */
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+    .faq-q { width: 100%; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; text-align: start; }
+    .faq-a { padding: 0 18px 16px; color: var(--text-muted); font-size: 0.93rem; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Toast */
+    .toast-wrap { position: fixed; bottom: 82px; inset-inline-end: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: #0F172A; color: #fff; padding: 12px 16px; border-radius: 12px;
+      box-shadow: var(--shadow-lg); font-size: 0.9rem; display: flex; align-items: center; gap: 8px;
+      animation: slideUp 0.2s ease;
+    }
+    .toast.success { background: #064E3B; }
+    .toast.error { background: #991B1B; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Alert box */
+    .alert { padding: 14px 16px; border-radius: 12px; font-size: 0.9rem; display: flex; gap: 10px; align-items: flex-start; }
+    .alert-info { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-soft-2); }
+    .alert-warn { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(217,119,6,0.25); }
+    .alert-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(220,38,38,0.25); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 70;
+      display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(4px);
+    }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-lg);
+    }
+
+    /* Footer */
+    .footer { background: var(--surface); border-top: 1px solid var(--border); padding: 42px 0 24px; margin-top: 48px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
+    @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    @media print {
+      .sidebar, .app-topbar, .bottom-nav, .no-print, .ad-banner, .toast-wrap { display: none !important; }
+      .app-main { margin-inline-start: 0 !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="toast-container" class="toast-wrap"></div>
+  <div id="modal-root"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ============================================================
+       1. SAFE HELPERS & STORAGE MIGRATION (sehhaty_pro_v4)
+       ============================================================ */
+    const STORAGE_KEY = 'sehhaty_pro_v4';
+    const LEGACY_KEYS = ['sehhaty_pro_v3', 'sehhaty_v2_data'];
+
+    const esc = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    const safeNum = (v, fallback = 0, min = -Infinity, max = Infinity) => {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    };
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    /* ============================================================
+       2. STATIC CATALOG: FOODS (with Prep Steps & Swaps), RECIPES, ARTICLES
+       ============================================================ */
+    const FOODS_DB = [
+      {
+        id: 'f_foul', cat: 'مصري وعربي', color: 'thumb-emerald',
+        ar: 'فول مدمس بالليمون والكمون', en: 'Fava Beans (Foul) with Lemon',
+        kcal: 190, p: 13, c: 28, f: 4, fiber: 8, sodium: 280, unit: 'طبق متوسط (200 جم)',
+        tags: ['فول', 'بقوليات', 'فطار', 'نباتي'],
+        swap: 'عدس أصفر مطبوخ أو حمص مسلوق مع رشة زيت زيتون.',
+        prep: [
+          'سخّن الفول المدمس على نار هادئة مع قليل من الماء.',
+          'أضف عصير نصف ليمونة، رشة كمون، وملعقة صغيرة زيت زيتون.',
+          'يمكن هرسه جزئياً وتقديمه مع طماطم وخيار مقطع.'
+        ]
+      },
+      {
+        id: 'f_eggs', cat: 'لحوم وبيض', color: 'thumb-amber',
+        ar: 'بيض مسلوق أو أومليت خفيف', en: 'Boiled Eggs / Light Omelette',
+        kcal: 155, p: 13, c: 1, f: 11, fiber: 0, sodium: 140, unit: 'بيضتان (100 جم)',
+        tags: ['بيض', 'بروتين', 'فطار'],
+        swap: 'جبن قريش مع زعتر وزيت زيتون، أو زبادي يوناني.',
+        prep: [
+          'للسلق: ضع البيض في ماء مغلي لمدة 9 دقائق ثم برّده بالماء البارد.',
+          'للأومليت: اخفق البيضتين مع رشة فلفل أسود وملعقة صغيرة زيت في طاسة غير لاصقة لمدة 3 دقائق.'
+        ]
+      },
+      {
+        id: 'f_quraish', cat: 'ألبان', color: 'thumb-sky',
+        ar: 'جبن قريش مصري بالزعتر', en: 'Egyptian Quraish Cottage Cheese',
+        kcal: 98, p: 14, c: 3, f: 3, fiber: 0, sodium: 220, unit: '100 جم',
+        tags: ['ألبان', 'جبن', 'بروتين', 'خفيف'],
+        swap: 'لبنة قليلة الدسم أو زبادي يوناني طبيعي.',
+        prep: [
+          'ضع الجبن القريش في طبق وأضف رشة زعتر أو حبة البركة.',
+          'قطّع خيار وطماطم فوقه مع نصف ملعقة صغيرة زيت زيتون.'
+        ]
+      },
+      {
+        id: 'f_chicken', cat: 'لحوم وبيض', color: 'thumb-amber',
+        ar: 'صدر دجاج مشوي متبّل', en: 'Grilled Seasoned Chicken Breast',
+        kcal: 165, p: 31, c: 0, f: 4, fiber: 0, sodium: 180, unit: '100 جم مطبوخ',
+        tags: ['دجاج', 'فراخ', 'لحوم', 'بروتين', 'جيم'],
+        swap: 'سمك مشوي (بلطي/ماكريل) أو صدور رومي أو فول الصويا/العدس للنباتيين.',
+        prep: [
+          'تبّل صدور الدجاج بعصير ليمون، ثوم، بابريكا، فلفل أسود، ورشة ملح خفيفة لمدّة 20 دقيقة.',
+          'اشوِها على جريل ساخن 5-6 دقائق لكل جانب حتى تنضج تماماً.'
+        ]
+      },
+      {
+        id: 'f_tilapia', cat: 'أسماك', color: 'thumb-teal',
+        ar: 'سمك بلطي مشوي بالردة', en: 'Grilled Tilapia Fish',
+        kcal: 145, p: 26, c: 2, f: 3.5, fiber: 0, sodium: 190, unit: 'سمكة متوسطة (120 جم صافي)',
+        tags: ['سمك', 'أسماك', 'بروتين', 'مصري'],
+        swap: 'تونة مصفاة بالماء أو صدر دجاج مشوي.',
+        prep: [
+          'نظّف السمك وافركه بتتبيلة الثوم والكمون والليمون والشبت.',
+          'غطّه بطبقة رقيقة من الردة واشوِه 12-15 دقيقة مع التقليب مرة واحدة.',
+          'اسقِه بعد الشوي بتتبيلة دافئة من الماء والليمون والكمون.'
+        ]
+      },
+      {
+        id: 'f_oats', cat: 'حبوب وبقوليات', color: 'thumb-slate',
+        ar: 'شوفان بالحليب والموز', en: 'Oatmeal with Milk & Banana',
+        kcal: 280, p: 11, c: 48, f: 5, fiber: 6, sodium: 90, unit: 'طبق (50 جم شوفان + كوب حليب)',
+        tags: ['شوفان', 'ألبان', 'حبوب', 'فطار', 'طاقة'],
+        swap: 'عيش بلدي أسمر مع فول أو زبدة فول سوداني طبيعية.',
+        prep: [
+          'اغلِ كوب حليب أو ماء مع 50 جم شوفان على نار هادئة 5 دقائق مع التقليب.',
+          'ارفعه عن النار وأضف شرائح نصف موزة ورشة قرفة.'
+        ]
+      },
+      {
+        id: 'f_rice', cat: 'حبوب وبقوليات', color: 'thumb-slate',
+        ar: 'أرز أبيض أو بسمتي مفلفل', en: 'Steamed White / Basmati Rice',
+        kcal: 195, p: 4, c: 42, f: 1, fiber: 1, sodium: 120, unit: 'كوب مطبوخ (150 جم)',
+        tags: ['أرز', 'نشويات', 'طاقة'],
+        swap: 'برغل مفلفل، فريكة، أو بطاطس مسلوقة/مشوية.',
+        prep: [
+          'اغسل الأرز جيداً وصفيه.',
+          'شوّحه دقيقة مع ملعقة صغيرة زيت ثم أضف الماء المغلي (كوب وربع لكل كوب أرز).',
+          'غطّيه على نار هادئة جداً لمدة 15 دقيقة حتى ينضج.'
+        ]
+      },
+      {
+        id: 'f_potato', cat: 'خضروات وفواكه', color: 'thumb-amber',
+        ar: 'بطاطس مشوية في الفرن بالتوابل', en: 'Oven-Roasted Spiced Potatoes',
+        kcal: 140, p: 3, c: 30, f: 1.5, fiber: 3, sodium: 110, unit: '200 جم',
+        tags: ['بطاطس', 'نشويات', 'نباتي'],
+        swap: 'بطاطا حلوة مشوية أو أرز مسلوق.',
+        prep: [
+          'قطّع البطاطس مكعبات واخلطها بملعقة صغيرة زيت زيتون، بابريكا، زعتر، ورشة ملح.',
+          'اخبزها في فرن ساخن 200°م لمدة 25 دقيقة أو في القلاية الهوائية 18 دقيقة.'
+        ]
+      },
+      {
+        id: 'f_koshari', cat: 'مصري وعربي', color: 'thumb-emerald',
+        ar: 'كشري مصري منزلي متوازن', en: 'Homemade Balanced Koshari',
+        kcal: 360, p: 13, c: 64, f: 6, fiber: 9, sodium: 390, unit: 'طبق متوسط (260 جم)',
+        tags: ['كشري', 'مصري', 'بقوليات', 'نباتي'],
+        swap: 'مجدرة عدس وبرغل مع سلطة خضراء.',
+        prep: [
+          'اسلق العدس البني نصف سلقة، واسلق المكرونة والحمص منفصلين.',
+          'حضّر صلصة طماطم طبيعية بالثوم والخل والكمون بدون زيت زائد.',
+          'قدّم الطبقات مع تقليل البصل المقلي وزيادة حصة العدس والحمص.'
+        ]
+      },
+      {
+        id: 'f_salad', cat: 'خضروات وفواكه', color: 'thumb-teal',
+        ar: 'سلطة خضراء بلدي بالليمون', en: 'Fresh Egyptian Baladi Salad',
+        kcal: 45, p: 1.5, c: 9, f: 0.5, fiber: 3, sodium: 80, unit: 'طبق كبير (180 جم)',
+        tags: ['سلطة', 'خضار', 'نباتي', 'خفيف'],
+        swap: 'خضار سوتيه على البخار أو شوربة خضار.',
+        prep: [
+          'قطّع الطماطم والخيار والفلفل والجرجير والبصل الأخضر.',
+          'تبّلها بعصير ليمون، كمون، ونقطة زيت زيتون قبل التقديم مباشرة.'
+        ]
+      },
+      {
+        id: 'f_lentils', cat: 'مصري وعربي', color: 'thumb-amber',
+        ar: 'شوربة عدس أصفر بالخضار', en: 'Egyptian Yellow Lentil Soup',
+        kcal: 180, p: 11, c: 28, f: 2.5, fiber: 7, sodium: 250, unit: 'طبق عميق (250 مل)',
+        tags: ['عدس', 'بقوليات', 'شوربة', 'نباتي'],
+        swap: 'شوربة خضار مع حمص مسلوق.',
+        prep: [
+          'اسلق العدس الأصفر المغسول مع جزر وطماطم وبصل وثوم لمدة 20 دقيقة.',
+          'اضرب الخليط بالخلاط وأضف كمون ورشة ملح وليمون عند التقديم.'
+        ]
+      },
+      {
+        id: 'f_yogurt', cat: 'ألبان', color: 'thumb-sky',
+        ar: 'زبادي طبيعي أو يوناني بالعسل', en: 'Natural / Greek Yogurt with Honey',
+        kcal: 145, p: 12, c: 16, f: 3.5, fiber: 0, sodium: 70, unit: 'كوب (170 جم)',
+        tags: ['زبادي', 'ألبان', 'سناك', 'بروتين'],
+        swap: 'ثمرة فاكهة طازجة مع حفنة مكسرات غير مملحة.',
+        prep: [
+          'ضع الزبادي في وعاء وأضف ملعقة صغيرة عسل أو شرائح فاكهة موسمية.'
+        ]
+      },
+      {
+        id: 'f_nuts', cat: 'خضروات وفواكه', color: 'thumb-slate',
+        ar: 'حفنة مكسرات نيئة (لوز وجوز)', en: 'Raw Mixed Nuts (Almonds/Walnuts)',
+        kcal: 175, p: 5, c: 6, f: 15, fiber: 3, sodium: 5, unit: '30 جم',
+        tags: ['مكسرات', 'دهون صحية', 'سناك', 'طاقة'],
+        swap: 'بذور دوار الشمس أو الفول السوداني غير المملح.',
+        prep: ['تُؤكل نيئة وغير مملحة كوجبة خفيفة بين الوجبات الرئيسية.']
+      },
+      {
+        id: 'f_tuna', cat: 'أسماك', color: 'thumb-teal',
+        ar: 'تونة مصفاة بالليمون والفلفل', en: 'Drained Tuna with Lemon & Pepper',
+        kcal: 135, p: 28, c: 1, f: 1.5, fiber: 0, sodium: 280, unit: 'علبة متوسطة (100 جم صافي)',
+        tags: ['تونة', 'سمك', 'أسماك', 'بروتين', 'سريع'],
+        swap: 'بيضتان مسلوقتان أو جبن قريش.',
+        prep: [
+          'صفِّ علبة التونة جيداً من الماء أو الزيت.',
+          'اخلطها بعصير ليمون، بصل مفروم، فلفل ألوان، ورشة كمون.'
+        ]
+      },
+      {
+        id: 'f_dates', cat: 'خضروات وفواكه', color: 'thumb-amber',
+        ar: 'تمر مع حليب أو زبدة فول سوداني', en: 'Dates with Milk or Peanut Butter',
+        kcal: 185, p: 4, c: 36, f: 3, fiber: 3.5, sodium: 25, unit: '3 تمرات كبيرة',
+        tags: ['تمر', 'فاكهة', 'طاقة', 'سناك'],
+        swap: 'موزة متوسطة أو تفاحة مع ملعقة صغيرة زبدة فول سوداني.',
+        prep: ['تُؤكل مباشرة كوجبة طاقة سريعة قبل المذاكرة أو التمرين.']
+      }
+    ];
+
+    const RECIPES_DB = [
+      {
+        id: 'r1', title: 'طاسة شكشوكة صحية بالخضار', en: 'Healthy Veggie Shakshuka',
+        cat: 'فطار', time: '15 دقيقة', diff: 'سهل', servings: 2, kcal: 290, color: 'thumb-amber',
+        desc: 'فطار مصري غني بالبروتين والألياف، مناسب قبل الدراسة أو العمل.',
+        ingredients: ['3 بيضات', '2 طماطم مبشورة', '1 فلفل ألوان مقطع', 'بصلة صغيرة', 'ملعقة صغيرة زيت زيتون', 'كمون وفلفل أسود'],
+        steps: ['شوّح البصل والفلفل في ملعقة زيت زيتون 3 دقائق.', 'أضف الطماطم والتوابل واتركها تتسبك 5 دقائق.', 'اكسر البيض فوق الصوص وغطِّ الطاسة 4 دقائق حتى ينضج.']
+      },
+      {
+        id: 'r2', title: 'بول دجاج مشوي مع أرز وسلطة', en: 'Grilled Chicken Rice Bowl',
+        cat: 'غداء', time: '25 دقيقة', diff: 'سهل', servings: 1, kcal: 460, color: 'thumb-emerald',
+        desc: 'وجبة متكاملة ممتازة لأيام الجيم والنشاط المرتفع.',
+        ingredients: ['150 جم صدر دجاج مشوي', 'كوب أرز بسمتي مطبوخ', 'سلطة خضراء بلدي', 'ملعقة زبادي بالليمون للصوص'],
+        steps: ['قطّع صدر الدجاج المشوي شرائح متساوية.', 'ضع الأرز في قاع الطبق ثم السلطة ثم الدجاج.', 'أضف صوص الزبادي بالليمون والكمون على الوجه.']
+      },
+      {
+        id: 'r3', title: 'سمك بلطي مشوي في الفرن بدون دخان', en: 'Smoke-Free Oven Tilapia',
+        cat: 'غداء', time: '30 دقيقة', diff: 'متوسط', servings: 2, kcal: 340, color: 'thumb-teal',
+        desc: 'بديل عملي ونظيف للشوي الخارجي، خفيف وعالي البروتين.',
+        ingredients: ['سمكتان بلطي متوسطتان', 'فصان ثوم + كمون + شبت + ليمون', 'شرائح بطاطس وطماطم وفلفل'],
+        steps: ['فرش صينية بورق زبدة وضع شرائح الخضار.', 'تبّل السمك جيداً وضعه فوق الخضار.', 'ادخله فرن 200°م لمدة 25 دقيقة حتى يحمر الوجه.']
+      },
+      {
+        id: 'r4', title: 'بارفيه الشوفان والزبادي للطلبة', en: 'Quick Student Oat & Yogurt Jar',
+        cat: 'سناك', time: '5 دقائق', diff: 'سهل جداً', servings: 1, kcal: 260, color: 'thumb-sky',
+        desc: 'وجبة جاهزة في برطمان تأخذها معك للجامعة أو المكتب.',
+        ingredients: ['كوب زبادي طبيعي', '3 ملاعق شوفان', 'نصف موزة أو تفاحة', 'ملعقة صغيرة عسل أو بذور شيا'],
+        steps: ['ضع طبقة زبادي ثم شوفان ثم فاكهة في كوب أو برطمان.', 'اتركه في الثلاجة ساعة أو طوال الليل ليمتص الشوفان الرطوبة.']
+      }
+    ];
+
+    const ARTICLES_DB = [
+      {
+        id: 'a1', cat: 'تغذية', readTime: '4 دقائق', color: 'thumb-emerald',
+        title: 'لماذا تفشل خطط السعرات الجامدة؟ وكيف تصنع نظاماً يناسب يومك',
+        en: 'Why rigid calorie plans fail & how to build one that fits your day',
+        summary: 'الفرق بين الأرقام الصماء وبين الخطة المرنة المبنية على طبيعة عملك وأكلك المفضل.',
+        body: [
+          'أكبر سبب لترك الأنظمة الغذائية بعد أسبوعين هو أنها تُفرض كقالب واحد لا يراعي ميزانية الشخص، أوقاته في الدراسة أو العمل، ولا الأطعمة التي يكرهها.',
+          'القاعدة العلمية البسيطة: احسب احتياجك اليومي التقريبي (TDEE) من العمر والطول والوزن والنشاط، ثم وزّع السعرات على وجبات تحبها فعلاً وتستطيع تحضيرها في أقل من 20 دقيقة.',
+          'استخدم ميزة "النظام الآلي" في صحتك لتوليد بدائل فورية لأي طعام تستبعده، دون تعقيد أو حرمان.'
+        ]
+      },
+      {
+        id: 'a2', cat: 'نشاط', readTime: '3 دقائق', color: 'thumb-sky',
+        title: 'دليل الطالب والموظف للتغلب على الجوع أثناء المذاكرة والعمل',
+        en: 'Student & office guide to beating cravings during focus hours',
+        summary: 'اختيارات سناك ذكية تحافظ على تركيزك بدون هبوط السكر المفاجئ.',
+        body: [
+          'كثير من نوبات الجوع أثناء المذاكرة أو أمام الشاشة سببها قلة شرب المياه أو قلة النوم وليس نقص الطعام الفعلي.',
+          'جرّب شرب كوب ماء أولاً، ثم اختر سناك يجمع بين البروتين والألياف مثل زبادي مع شوفان، أو تفاحة مع حفنة صغيرة من المكسرات النيئة.',
+          'تجنب الاعتماد على السكريات السريعة بمفردها لأنها ترفع الطاقة لحظياً ثم تسبب خمولاً بعد ساعة.'
+        ]
+      },
+      {
+        id: 'a3', cat: 'مياه', readTime: '2 دقائق', color: 'thumb-teal',
+        title: 'كيف تعرف أن جسمك يحتاج المزيد من الماء اليوم؟',
+        en: 'Simple daily signs you need more water',
+        summary: 'علامات بسيطة وتكنيك عملي لربط شرب الماء بعاداتك اليومية.',
+        body: [
+          'لا تنتظر الشعور بالعطش الشديد؛ الصداع الخفيف، ضعف التركيز، وجفاف الفم من الإشارات المبكرة لنقص السوائل.',
+          'اسهل طريقة عملية: اربط كوب ماء بكل حدث ثابت في يومك (بعد الاستيقاظ، قبل كل وجبة، بعد كل حصة مذاكرة أو تمرين).'
+        ]
+      },
+      {
+        id: 'a4', cat: 'نوم', readTime: '3 دقائق', color: 'thumb-slate',
+        title: 'علاقة النوم بوزنك وشهيتك في اليوم التالي',
+        en: 'How sleep impacts appetite and daily energy',
+        summary: 'قلة النوم ترفع هرمونات الجوع وتقلل رغبتك في الحركة.',
+        body: [
+          'النوم المنتظم (7-9 ساعات للبالغين) يضبط توازن الهرمونات المسؤولة عن الشبع والشهية ويساعد على التعافي بعد التمرين.',
+          'حاول تثبيت موعد الاستيقاظ وتقليل الشاشات الساطعة قبل النوم بنصف ساعة.'
+        ]
+      }
+    ];
+
+    /* ============================================================
+       3. DEFAULT STATE & STORAGE
+       ============================================================ */
+    const defaultState = () => ({
+      lang: 'ar',
+      theme: 'light',
+      user: {
+        name: 'أحمد محمد',
+        email: '',
+        age: 22,
+        gender: 'male',
+        height: 175,
+        weight: 74,
+        lifestyle: 'student', // sedentary | student | worker | gym | active
+        goal: 'maintain',     // lose | maintain | gain
+        likes: ['فول', 'دجاج', 'بيض'],
+        dislikes: [],
+        bio: 'رحلة صحية متوازنة مع SEHTAK.'
+      },
+      supabase: { url: '', anonKey: '', connected: false },
+      water: { today: 5, target: 8, logs: [] },
+      meals: [
+        { id: 'm1', date: todayStr(), type: 'breakfast', name: 'فول مدمس بالليمون والكمون', kcal: 190, p: 13, c: 28, f: 4 },
+        { id: 'm2', date: todayStr(), type: 'lunch', name: 'صدر دجاج مشوي متبّل', kcal: 165, p: 31, c: 0, f: 4 }
+      ],
+      activities: [
+        { id: 'ac1', date: todayStr(), name: 'مشي سريع', minutes: 30, notes: 'بعد العصر' }
+      ],
+      sleep: [
+        { id: 'sl1', date: todayStr(), hours: 7.5, quality: 'جيد' }
+      ],
+      habits: [
+        { id: 'h1', title: 'شرب 8 أكواب مياه', done: false },
+        { id: 'h2', title: 'المشي 20 دقيقة على الأقل', done: true },
+        { id: 'h3', title: 'إضافة خضار في وجبة الغداء', done: true },
+        { id: 'h4', title: 'النوم قبل منتصف الليل', done: false }
+      ],
+      favorites: ['r1', 'r2'],
+      planner: {
+        'السبت': { breakfast: 'فول مدمس + بيض', lunch: 'دجاج مشوي + أرز + سلطة', dinner: 'جبن قريش بالزعتر' },
+        'الأحد': { breakfast: 'شوفان بالحليب والموز', lunch: 'سمك بلطي مشوي + سلطة', dinner: 'زبادي طبيعي بالعسل' },
+        'الاثنين': { breakfast: 'بيض أومليت بالخضار', lunch: 'كشري منزلي متوازن', dinner: 'تونة مصفاة بالليمون' },
+        'الثلاثاء': { breakfast: 'فول مدمس بالكمون', lunch: 'شوربة عدس + بطاطس مشوية', dinner: 'جبن قريش + خيار' },
+        'الأربعاء': { breakfast: 'شوفان بالحليب', lunch: 'دجاج مشوي + بطاطس', dinner: 'زبادي + مكسرات' },
+        'الخميس': { breakfast: 'بيض مسلوق + سلطة', lunch: 'سمك بلطي مشوي + أرز', dinner: 'فول خفيف بالليمون' },
+        'الجمعة': { breakfast: 'شكشوكة صحية', lunch: 'وجبة عائلية متوازنة', dinner: 'فاكهة + زبادي' }
+      },
+      ads: {
+        enabled: true,
+        headline: 'مبادرة صحتك المجانية: خطتك الغذائية الآلية 100% بدون اشتراكات',
+        body: 'ولّد خطتك اليومية حسب عمرك ووزنك ونمط حياتك وتفضيلاتك الغذائية، واحفظها محلياً أو زامنها سحابياً عبر Supabase.',
+        cta: 'ابدأ خطتك الآن',
+        ctaRoute: '#/app/planner'
+      },
+      fasting: { enabled: false, startedAt: null, hours: 16 },
+      reportsCount: 0,
+      autoPlan: null,
+      route: '#/landing',
+      selectedFoodId: null,
+      selectedRecipeId: 'r1',
+      selectedArticleId: 'a1',
+      foodSearch: '',
+      foodCat: 'الكل',
+      articleCat: 'الكل',
+      adminTab: 'overview'
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return deepMerge(defaultState(), parsed);
+        }
+        // Safe migration from legacy keys without deleting them
+        for (const k of LEGACY_KEYS) {
+          const leg = localStorage.getItem(k);
+          if (leg) {
+            const p = JSON.parse(leg);
+            const st = defaultState();
+            if (p.lang) st.lang = p.lang;
+            if (p.theme) st.theme = p.theme;
+            if (p.user && typeof p.user === 'object') st.user = { ...st.user, ...p.user };
+            if (Array.isArray(p.meals)) st.meals = p.meals;
+            saveState(st);
+            return st;
+          }
+        }
+      } catch (e) { console.warn('Storage load error:', e); }
+      return defaultState();
+    }
+
+    function deepMerge(target, source) {
+      if (typeof source !== 'object' || source === null) return target;
+      const out = { ...target };
+      for (const k of Object.keys(source)) {
+        if (source[k] && typeof source[k] === 'object' && !Array.isArray(source[k]) && target[k] && typeof target[k] === 'object') {
+          out[k] = deepMerge(target[k], source[k]);
+        } else {
+          out[k] = source[k];
+        }
+      }
+      return out;
+    }
+
+    function saveState(st = state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); }
+      catch (e) { console.warn('Storage save error:', e); }
+    }
+
+    let state = loadState();
+
+    /* ============================================================
+       4. AUTO DIET ENGINE (BMR / TDEE + Likes / Dislikes + Minor Safe)
+       ============================================================ */
+    const LIFESTYLE_MAP = {
+      sedentary: { label: 'عمل مكتبي / قليل الحركة', mult: 1.2 },
+      student:   { label: 'طالب / مذاكرة وحركة متوسطة', mult: 1.375 },
+      worker:    { label: 'عمل ميداني / حركة مستمرة', mult: 1.55 },
+      gym:       { label: 'أروح الجيم (3-5 أيام)', mult: 1.55 },
+      active:    { label: 'رياضي / نشاط عالي يومياً', mult: 1.725 }
+    };
+
+    function calcNutritionTargets(u) {
+      const age = safeNum(u.age, 22, 5, 110);
+      const isMinor = age < 18;
+      const weight = safeNum(u.weight, 70, 20, 250);
+      const height = safeNum(u.height, 170, 90, 240);
+      // Mifflin-St Jeor equation
+      const bmr = Math.round(10 * weight + 6.25 * height - 5 * age + (u.gender === 'female' ? -161 : 5));
+      const mult = (LIFESTYLE_MAP[u.lifestyle] || LIFESTYLE_MAP.student).mult;
+      const tdee = Math.round(bmr * mult);
+
+      // Minor-safe guardrail: block caloric deficit for under 18
+      let goal = u.goal || 'maintain';
+      let targetKcal = tdee;
+      let minorNotice = '';
+      if (isMinor) {
+        if (goal === 'lose') {
+          goal = 'maintain';
+          minorNotice = 'تنبيه أمان للقُصّر (أقل من 18 سنة): تم تعطيل عجز السعرات وخطط الصيام تلقائياً لدعم النمو الصحي الآمن.';
+        }
+        targetKcal = tdee;
+      } else {
+        if (goal === 'lose') targetKcal = Math.max(u.gender === 'female' ? 1200 : 1400, tdee - 450);
+        if (goal === 'gain') targetKcal = tdee + 400;
+      }
+
+      const proteinMult = (u.lifestyle === 'gym' || u.lifestyle === 'active') ? 1.8 : 1.3;
+      const proteinG = Math.round(weight * proteinMult);
+      const fatG = Math.round((targetKcal * 0.25) / 9);
+      const carbsG = Math.max(50, Math.round((targetKcal - proteinG * 4 - fatG * 9) / 4));
+
+      return { age, isMinor, bmr, tdee, targetKcal, goal, proteinG, carbsG, fatG, minorNotice };
+    }
+
+    function generateAutoPlan(u) {
+      const targets = calcNutritionTargets(u);
+      const dislikes = (u.dislikes || []).map(x => x.toLowerCase());
+      const likes = (u.likes || []).map(x => x.toLowerCase());
+
+      const isAllowed = (food) => {
+        const hay = [food.ar, food.cat, ...(food.tags || [])].join(' ').toLowerCase();
+        return !dislikes.some(d => hay.includes(d));
+      };
+      const scoreFood = (food) => {
+        const hay = [food.ar, food.cat, ...(food.tags || [])].join(' ').toLowerCase();
+        return likes.reduce((acc, l) => acc + (hay.includes(l) ? 2 : 0), 0);
+      };
+
+      const pool = FOODS_DB.filter(isAllowed).sort((a, b) => scoreFood(b) - scoreFood(a));
+      const pick = (ids, fallbackIdx = 0) => {
+        const found = pool.find(f => ids.includes(f.id));
+        return found || pool[fallbackIdx % Math.max(1, pool.length)] || FOODS_DB[0];
+      };
+
+      const breakfast = pick(['f_foul', 'f_oats', 'f_eggs'], 0);
+      const lunchMain = pick(['f_chicken', 'f_tilapia', 'f_koshari', 'f_lentils'], 1);
+      const lunchSide = pick(['f_rice', 'f_potato', 'f_salad'], 2);
+      const snack = pick(['f_yogurt', 'f_nuts', 'f_dates'], 3);
+      const dinner = pick(['f_quraish', 'f_tuna', 'f_eggs', 'f_salad'], 4);
+
+      const reasons = [];
+      reasons.push(`تم حساب احتياجك اليومي التقريبي (${targets.tdee} سعرة) بمعادلة Mifflin-St Jeor بناءً على نمط حياتك: ${(LIFESTYLE_MAP[u.lifestyle] || LIFESTYLE_MAP.student).label}.`);
+      if (targets.goal === 'lose') reasons.push(`الهدف إنقاص تدريجي آمن → خصم 450 سعرة تقريباً ليصبح الهدف ${targets.targetKcal} سعرة.`);
+      if (targets.goal === 'gain') reasons.push(`الهدف زيادة وزن وبناء كتلة → إضافة 400 سعرة تقريباً ليصبح الهدف ${targets.targetKcal} سعرة.`);
+      if (targets.goal === 'maintain') reasons.push(`الهدف ثبات وتوازن الطاقة → الهدف ${targets.targetKcal} سعرة.`);
+      if (dislikes.length) reasons.push(`تم استبعاد الأصناف التي لا تفضلها تلقائياً: ${dislikes.join('، ')}.`);
+      if (likes.length) reasons.push(`تم إعطاء أولوية للأصناف التي تحبها: ${likes.join('، ')}.`);
+
+      return {
+        generatedAt: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
+        targets,
+        reasons,
+        meals: [
+          { slot: 'الإفطار', item: breakfast, pct: 25 },
+          { slot: 'الغداء (طبق رئيسي)', item: lunchMain, pct: 30 },
+          { slot: 'الغداء (جانب وطاقة)', item: lunchSide, pct: 15 },
+          { slot: 'سناك ذكي', item: snack, pct: 10 },
+          { slot: 'العشاء', item: dinner, pct: 20 }
+        ]
+      };
+    }
+
+    /* ============================================================
+       5. UI UTILITIES (Toast, Modal, Theme, Language)
+       ============================================================ */
+    function toast(msg, type = 'success') {
+      const wrap = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3200);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" data-action="close-modal">
+          <div class="modal" onclick="event.stopPropagation()">${html}</div>
+        </div>`;
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function applyThemeAndLang() {
+      document.documentElement.setAttribute('data-theme', state.theme || 'light');
+      document.documentElement.setAttribute('lang', state.lang || 'ar');
+      document.documentElement.setAttribute('dir', state.lang === 'en' ? 'ltr' : 'rtl');
+    }
+
+    const t = (ar, en) => (state.lang === 'en' ? en : ar);
+
+    /* ============================================================
+       6. SHARED COMPONENTS
+       ============================================================ */
+    function renderAdBanner(compact = false) {
+      if (!state.ads?.enabled) return '';
+      return `
+        <div class="ad-banner ${compact ? 'mt-4 mb-4' : 'mt-6'}">
+          <div style="flex:1;min-width:220px;">
+            <span class="ad-label">${t('محتوى إعلاني داخلي • قابل للإدارة من الأدمن', 'Internal Ad • Managed in Admin')}</span>
+            <div class="fw-700 mt-2" style="font-size:${compact ? '0.96rem' : '1.08rem'}">${esc(state.ads.headline)}</div>
+            <div class="text-muted" style="font-size:0.88rem;margin-top:4px;">${esc(state.ads.body)}</div>
+          </div>
+          <a href="${esc(state.ads.ctaRoute || '#/app/planner')}" class="btn btn-primary btn-sm" data-route="${esc(state.ads.ctaRoute || '#/app/planner')}">${esc(state.ads.cta)}</a>
+        </div>`;
+    }
+
+    function renderBrand(isAdmin = false) {
+      return `
+        <a href="#/landing" class="brand" data-route="#/landing" style="${isAdmin ? 'color:#fff' : ''}">
+          <span class="brand-icon">S</span>
+          <span>SEHTAK <span style="font-weight:400;opacity:0.7">| ${isAdmin ? t('الإدارة', 'Admin') : t('صحتك', 'Health')}</span></span>
+        </a>`;
+    }
+
+    /* ============================================================
+       7. VIEWS: LANDING PAGE (#/landing)
+       ============================================================ */
+    function renderLanding() {
+      const targets = calcNutritionTargets(state.user);
+      return `
+        <header class="landing-header">
+          <div class="container flex items-center justify-between" style="height:100%;">
+            ${renderBrand()}
+            <nav class="landing-nav-links">
+              <a href="#features">${t('المميزات', 'Features')}</a>
+              <a href="#recipes">${t('الوصفات', 'Recipes')}</a>
+              <a href="#articles">${t('المقالات', 'Articles')}</a>
+              <a href="#faq">${t('الأسئلة الشائعة', 'FAQ')}</a>
+              <a href="#/admin" data-route="#/admin">${t('الأدمن', 'Admin')}</a>
+            </nav>
+            <div class="flex items-center gap-2">
+              <button class="btn btn-ghost btn-sm" data-action="toggle-lang">${state.lang === 'en' ? 'عربي' : 'EN'}</button>
+              <button class="btn btn-ghost btn-sm" data-action="toggle-theme" title="تغيير المظهر">
+                <i data-lucide="${state.theme === 'dark' ? 'sun' : 'moon'}"></i>
+              </button>
+              <a href="#/app/dashboard" class="btn btn-primary btn-sm" data-route="#/app/dashboard">${t('دخول المنصة', 'Open App')}</a>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="container hero-grid">
+            <div>
+              <span class="badge mb-3"><i data-lucide="sparkles"></i> ${t('مجانية 100% • بدون اشتراكات أو قيود', '100% Free • No Subscriptions')}</span>
+              <h1>${t('ابدأ رحلتك نحو حياة صحية أفضل', 'Start your journey to a healthier life')}</h1>
+              <p>${t('منصة SEHTAK | صحتك تحسب احتياجك الفعلي، وتبني لك نظاماً غذائياً آلياً حسب سنك وطولك ووزنك ونمط يومك والأكلات التي تحبها أو لا تحبها — مع طرق التحضير والبدائل مجاناً.', 'SEHTAK calculates your real needs and builds an automated meal plan around your age, height, weight, lifestyle, and food preferences — with prep steps and smart swaps, completely free.')}</p>
+              <div class="flex items-center gap-3 wrap mt-6">
+                <a href="#/app/planner" class="btn btn-primary btn-lg" data-route="#/app/planner"><i data-lucide="wand-2"></i> ${t('ولّد خطتك الآلية مجاناً', 'Generate Free Plan')}</a>
+                <a href="#/app/dashboard" class="btn btn-secondary btn-lg" data-route="#/app/dashboard">${t('اكتشف لوحة التحكم', 'Explore Dashboard')}</a>
+              </div>
+              <div class="flex items-center gap-4 wrap mt-6 text-soft" style="font-size:0.86rem;">
+                <span>✓ ${t('13 قسم متكامل للمستخدم', '13 User Sections')}</span>
+                <span>✓ ${t('لوحة أدمن مستقلة', 'Admin Dashboard')}</span>
+                <span>✓ ${t('حماية القُصّر في الصيام', 'Minor-Safe Guardrails')}</span>
+              </div>
+            </div>
+
+            <div class="mockup-frame">
+              <div class="mockup-bar">
+                <span class="mockup-dot" style="background:#EF4444"></span>
+                <span class="mockup-dot" style="background:#F59E0B"></span>
+                <span class="mockup-dot" style="background:#10B981"></span>
+                <span class="text-soft" style="font-size:0.8rem;margin-inline-start:auto;">SEHTAK Dashboard</span>
+              </div>
+              <div class="grid grid-2 gap-3">
+                <div class="card" style="padding:14px;background:var(--primary-soft);border-color:var(--primary-soft-2);">
+                  <div class="text-soft" style="font-size:0.78rem;">${t('هدف السعرات اليومي', 'Daily Target')}</div>
+                  <div class="fw-700" style="font-size:1.4rem;color:var(--primary);">${targets.targetKcal} <span style="font-size:0.8rem">سعرة</span></div>
+                </div>
+                <div class="card" style="padding:14px;">
+                  <div class="text-soft" style="font-size:0.78rem;">${t('البروتين المستهدف', 'Protein Goal')}</div>
+                  <div class="fw-700" style="font-size:1.4rem;">${targets.proteinG} <span style="font-size:0.8rem">جم</span></div>
+                </div>
+              </div>
+              <div class="card mt-3" style="padding:14px;">
+                <div class="flex justify-between mb-2" style="font-size:0.84rem;">
+                  <span class="fw-600">${t('شرب المياه اليوم', 'Today Water')}</span>
+                  <span class="text-primary fw-700">${state.water.today} / ${state.water.target} ${t('أكواب', 'cups')}</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, (state.water.today / state.water.target) * 100)}%"></div></div>
+              </div>
+              <div class="flex items-center justify-between mt-3" style="font-size:0.84rem;padding:10px 12px;background:var(--surface-2);border-radius:10px;">
+                <span>🍽️ ${t('فول مدمس بالليمون • 190 سعرة', 'Foul with Lemon • 190 kcal')}</span>
+                <span class="badge">${t('مضاف', 'Logged')}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="container">${renderAdBanner(false)}</div>
+
+        <section id="features" class="container mt-6" style="padding-top:28px;">
+          <div class="mb-6">
+            <span class="badge mb-2">${t('لماذا صحتك؟', 'Why SEHTAK?')}</span>
+            <h2 style="font-size:1.7rem;">${t('التركات اللي بتفرق عن أي منصة سعرات عادية', 'What makes SEHTAK stand out')}</h2>
+          </div>
+          <div class="grid grid-3">
+            <div class="card card-hover">
+              <div class="brand-icon mb-3"><i data-lucide="wand-2"></i></div>
+              <h3>${t('محرك نظام غذائي آلي', 'Auto Diet Engine')}</h3>
+              <p class="text-muted mt-2" style="font-size:0.9rem;">${t('يدمج سنك، طولك، وزنك، طبيعة يومك (جيم/طالب/مكتب)، والأكلات التي تحبها أو لا تحبها ليولّد خطة مرنة مع سبب كل اختيار.', 'Combines age, height, weight, lifestyle, and food likes/dislikes into an explainable meal plan.')}</p>
+            </div>
+            <div class="card card-hover">
+              <div class="brand-icon mb-3"><i data-lucide="chef-hat"></i></div>
+              <h3>${t('طرق تحضير وبدائل فورية', 'Prep Steps & Smart Swaps')}</h3>
+              <p class="text-muted mt-2" style="font-size:0.9rem;">${t('كل طعام ووصفة في القاعدة معاه خطوات تحضير مبسطة وبديل صحي لو الصنف غير متوفر عندك أو لا تفضله.', 'Every food includes simple cooking steps and a healthy swap.')}</p>
+            </div>
+            <div class="card card-hover">
+              <div class="brand-icon mb-3"><i data-lucide="shield-check"></i></div>
+              <h3>${t('حماية القُصّر وخصوصية حقيقية', 'Minor-Safe & Privacy First')}</h3>
+              <p class="text-muted mt-2" style="font-size:0.9rem;">${t('يعطّل الصيام وأهداف العجز الحراري تلقائياً لمن هم دون 18 عاماً، مع حفظ محلي آمن ودعم ربط Supabase RLS اختياري.', 'Disables fasting & caloric deficits for under-18 users, with local persistence and optional Supabase RLS.')}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="recipes" class="container mt-6" style="padding-top:32px;">
+          <div class="flex items-center justify-between wrap gap-3 mb-4">
+            <h2>${t('وصفات صحية مختارة', 'Featured Healthy Recipes')}</h2>
+            <a href="#/app/recipes" class="btn btn-outline btn-sm" data-route="#/app/recipes">${t('عرض جميع الوصفات', 'All Recipes')}</a>
+          </div>
+          <div class="grid grid-4">
+            ${RECIPES_DB.map(r => `
+              <div class="card card-hover" style="padding:14px;">
+                <div class="thumb ${r.color}">
+                  <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;width:fit-content;">${esc(r.cat)} • ${esc(r.time)}</span>
+                  <div class="fw-700 mt-2" style="font-size:1.02rem;">${esc(t(r.title, r.en))}</div>
+                </div>
+                <p class="text-muted mt-3" style="font-size:0.86rem;">${esc(r.desc)}</p>
+                <div class="flex items-center justify-between mt-3">
+                  <span class="fw-700 text-primary">${r.kcal} سعرة</span>
+                  <button class="btn btn-secondary btn-sm" data-action="open-recipe" data-id="${r.id}">${t('الطريقة', 'View')}</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>
+
+        <section id="articles" class="container mt-6" style="padding-top:32px;">
+          <div class="flex items-center justify-between wrap gap-3 mb-4">
+            <h2>${t('مقالات ونصائح تحريرية', 'Editorial Health Articles')}</h2>
+            <a href="#/app/articles" class="btn btn-outline btn-sm" data-route="#/app/articles">${t('المجلة الصحية', 'Read All')}</a>
+          </div>
+          <div class="grid grid-2">
+            ${ARTICLES_DB.slice(0, 2).map(a => `
+              <div class="card card-hover">
+                <span class="badge mb-2">${esc(a.cat)} • ${esc(a.readTime)}</span>
+                <h3 style="font-size:1.12rem;">${esc(t(a.title, a.en))}</h3>
+                <p class="text-muted mt-2" style="font-size:0.9rem;">${esc(a.summary)}</p>
+                <button class="btn btn-ghost btn-sm mt-3" style="padding-inline:0;color:var(--primary);" data-action="open-article" data-id="${a.id}">${t('اقرأ المقال كاملاً ←', 'Read article →')}</button>
+              </div>`).join('')}
+          </div>
+        </section>
+
+        <section id="faq" class="container mt-6" style="padding-top:32px;">
+          <h2 class="mb-4">${t('الأسئلة الشائعة', 'Frequently Asked Questions')}</h2>
+          <div class="grid" style="gap:10px;">
+            ${[
+              ['هل منصة SEHTAK مجانية فعلاً؟', 'نعم 100% مجانية بالكامل، بدون اشتراكات أو بوابات دفع أو مميزات مقفولة.'],
+              ['هل يمكن للنظام الغذائي زيادة الطول أو تقليله؟', 'لا؛ بعد اكتمال النمو لا يوجد نظام غذائي يغيّر الطول. المنصة تركز على أهداف واقعية: إنقاص تدريجي آمن (للبالغين)، ثبات، أو زيادة وزن صحية.'],
+              ['أين تُحفظ بياناتي؟', 'تُحفظ محلياً في متصفحك تحت مفتاح sehhaty_pro_v4 مع إمكانية التصدير/الاستيراد كـ JSON، ويمكنك ربط مشروع Supabase الخاص بك للمزامنة السحابية الآمنة عبر RLS.']
+            ].map(([q, a]) => `
+              <div class="faq-item">
+                <button class="faq-q" data-action="toggle-faq"><span>${esc(q)}</span><i data-lucide="chevron-down"></i></button>
+                <div class="faq-a">${esc(a)}</div>
+              </div>`).join('')}
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="container">
+            <div class="footer-grid">
+              <div>
+                ${renderBrand()}
+                <p class="text-muted mt-3" style="font-size:0.9rem;">${t('منصة صحية مجانية بالكامل لإدارة التغذية اليومية، المياه، النشاط، والنوم بذكاء وخصوصية.', 'A 100% free health platform for daily nutrition, hydration, activity, and sleep.')}</p>
+              </div>
+              <div>
+                <div class="fw-700 mb-3">${t('الأقسام', 'Sections')}</div>
+                <div class="flex" style="flex-direction:column;gap:8px;font-size:0.9rem;color:var(--text-muted);">
+                  <a href="#/app/dashboard" data-route="#/app/dashboard">${t('لوحة التحكم', 'Dashboard')}</a>
+                  <a href="#/app/planner" data-route="#/app/planner">${t('النظام الآلي', 'Auto Planner')}</a>
+                  <a href="#/app/foods" data-route="#/app/foods">${t('الأطعمة', 'Foods')}</a>
+                  <a href="#/app/recipes" data-route="#/app/recipes">${t('الوصفات', 'Recipes')}</a>
+                </div>
+              </div>
+              <div>
+                <div class="fw-700 mb-3">${t('الإدارة والأمان', 'Admin & Privacy')}</div>
+                <div class="flex" style="flex-direction:column;gap:8px;font-size:0.9rem;color:var(--text-muted);">
+                  <a href="#/admin" data-route="#/admin">${t('لوحة الأدمن', 'Admin Panel')}</a>
+                  <a href="#/app/settings" data-route="#/app/settings">${t('الإعدادات والخصوصية', 'Settings')}</a>
+                </div>
+              </div>
+              <div>
+                <div class="fw-700 mb-3">${t('تنويه طبي', 'Disclaimer')}</div>
+                <p class="text-soft" style="font-size:0.84rem;">${t('جميع الحسابات تقديرية لأغراض التوعية الصحية ولا تغني عن استشارة الطبيب أو أخصائي التغذية.', 'All calculations are estimates for awareness and do not replace medical advice.')}</p>
+              </div>
+            </div>
+            <div class="text-soft mt-6" style="padding-top:16px;border-top:1px solid var(--border);font-size:0.84rem;text-align:center;">
+              © 2026 SEHTAK | صحتك — مجانية بالكامل.
+            </div>
+          </div>
+        </footer>`;
+    }
+
+    /* ============================================================
+       8. APP SHELL (13 Sections + Details)
+       ============================================================ */
+    const APP_NAV = [
+      { route: '#/app/dashboard', label: ['الرئيسية', 'Dashboard'], icon: 'layout-dashboard' },
+      { route: '#/app/diary',     label: ['يومياتي الغذائية', 'Food Diary'], icon: 'utensils' },
+      { route: '#/app/foods',     label: ['الأطعمة والتحضير', 'Foods & Prep'], icon: 'apple' },
+      { route: '#/app/recipes',   label: ['الوصفات', 'Recipes'], icon: 'chef-hat' },
+      { route: '#/app/water',     label: ['المياه', 'Water'], icon: 'droplets' },
+      { route: '#/app/activity',  label: ['النشاط البدني', 'Activity'], icon: 'activity' },
+      { route: '#/app/sleep',     label: ['النوم', 'Sleep'], icon: 'moon-star' },
+      { route: '#/app/habits',    label: ['العادات الصحية', 'Habits'], icon: 'check-circle-2' },
+      { route: '#/app/planner',   label: ['النظام الآلي والتخطيط', 'Auto Plan'], icon: 'wand-2' },
+      { route: '#/app/reports',   label: ['التقارير والطباعة', 'Reports'], icon: 'bar-chart-3' },
+      { route: '#/app/articles',  label: ['المقالات والنصائح', 'Articles'], icon: 'book-open' },
+      { route: '#/app/favorites', label: ['المفضلة', 'Favorites'], icon: 'heart' },
+      { route: '#/app/settings',  label: ['إعدادات الحساب', 'Settings'], icon: 'settings' }
+    ];
+
+    function renderAppShell(innerHtml, pageTitle) {
+      return `
+        <div class="app-shell">
+          <aside class="sidebar" id="app-sidebar">
+            <div class="flex items-center justify-between">
+              ${renderBrand()}
+              <button class="btn btn-ghost btn-sm" data-action="close-sidebar" style="display:none;" id="sidebar-close-btn">✕</button>
+            </div>
+            <nav class="sidebar-nav">
+              ${APP_NAV.map(n => `
+                <a href="${n.route}" data-route="${n.route}" class="nav-item ${state.route === n.route ? 'active' : ''}">
+                  <i data-lucide="${n.icon}"></i>
+                  <span>${esc(t(n.label[0], n.label[1]))}</span>
+                </a>`).join('')}
+              <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);">
+                <a href="#/admin" data-route="#/admin" class="nav-item"><i data-lucide="shield"></i><span>${t('لوحة الأدمن', 'Admin Panel')}</span></a>
+                <a href="#/landing" data-route="#/landing" class="nav-item"><i data-lucide="home"></i><span>${t('الصفحة الافتتاحية', 'Landing Page')}</span></a>
+              </div>
+            </nav>
+          </aside>
+
+          <div class="app-main">
+            <header class="app-topbar">
+              <div class="flex items-center gap-2">
+                <button class="btn btn-ghost btn-sm" data-action="toggle-sidebar" aria-label="القائمة"><i data-lucide="menu"></i></button>
+                <span class="fw-700">${esc(pageTitle)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="btn btn-ghost btn-sm" data-action="toggle-lang">${state.lang === 'en' ? 'عربي' : 'EN'}</button>
+                <button class="btn btn-ghost btn-sm" data-action="toggle-theme"><i data-lucide="${state.theme === 'dark' ? 'sun' : 'moon'}"></i></button>
+                <a href="#/app/settings" data-route="#/app/settings" class="badge" style="cursor:pointer;">${esc(state.user.name || 'مستخدم')}</a>
+              </div>
+            </header>
+
+            <main class="app-content">
+              <div class="breadcrumbs no-print">
+                <a href="#/landing" data-route="#/landing">SEHTAK</a>
+                <span>/</span>
+                <span>${esc(pageTitle)}</span>
+              </div>
+              ${innerHtml}
+            </main>
+          </div>
+        </div>
+
+        <nav class="bottom-nav no-print">
+          <a href="#/app/dashboard" data-route="#/app/dashboard" class="${state.route === '#/app/dashboard' ? 'active' : ''}"><i data-lucide="layout-dashboard"></i><span>${t('الرئيسية', 'Home')}</span></a>
+          <a href="#/app/diary" data-route="#/app/diary" class="${state.route === '#/app/diary' ? 'active' : ''}"><i data-lucide="utensils"></i><span>${t('اليوميات', 'Diary')}</span></a>
+          <a href="#/app/planner" data-route="#/app/planner" class="${state.route === '#/app/planner' ? 'active' : ''}"><i data-lucide="wand-2"></i><span>${t('النظام', 'Plan')}</span></a>
+          <a href="#/app/foods" data-route="#/app/foods" class="${state.route === '#/app/foods' ? 'active' : ''}"><i data-lucide="apple"></i><span>${t('الأطعمة', 'Foods')}</span></a>
+          <a href="#/app/settings" data-route="#/app/settings" class="${state.route === '#/app/settings' ? 'active' : ''}"><i data-lucide="settings"></i><span>${t('حسابي', 'Profile')}</span></a>
+        </nav>`;
+    }
+
+    /* ============================================================
+       9. INDIVIDUAL DASHBOARD PAGES
+       ============================================================ */
+    function pageDashboard() {
+      const targets = calcNutritionTargets(state.user);
+      const todayMeals = state.meals.filter(m => m.date === todayStr());
+      const consumedKcal = todayMeals.reduce((s, m) => s + safeNum(m.kcal), 0);
+      const consumedP = todayMeals.reduce((s, m) => s + safeNum(m.p), 0);
+      const pctKcal = Math.min(100, Math.round((consumedKcal / Math.max(1, targets.targetKcal)) * 100));
+      const waterPct = Math.min(100, Math.round((state.water.today / Math.max(1, state.water.target)) * 100));
+      const doneHabits = state.habits.filter(h => h.done).length;
+
+      return `
+        <div class="flex items-center justify-between wrap gap-3 mb-4">
+          <div>
+            <h1 style="font-size:1.55rem;">${t('أهلاً بك،', 'Welcome,')} ${esc(state.user.name || 'صديق صحتك')} 👋</h1>
+            <p class="text-muted" style="font-size:0.92rem;">${t('ملخص يومك الصحي — كل البيانات محفوظة تلقائياً.', 'Your daily health overview — auto-saved.')}</p>
+          </div>
+          <div class="flex gap-2 wrap">
+            <a href="#/app/planner" data-route="#/app/planner" class="btn btn-primary btn-sm"><i data-lucide="wand-2"></i> ${t('ولّد خطتك الآلية', 'Auto Plan')}</a>
+            <button class="btn btn-secondary btn-sm" data-action="water-add"><i data-lucide="droplets"></i> +1 ${t('كوب مياه', 'Water')}</button>
+          </div>
+        </div>
+
+        ${targets.minorNotice ? `<div class="alert alert-warn mb-4"><i data-lucide="shield-alert"></i><span>${esc(targets.minorNotice)}</span></div>` : ''}
+
+        <div class="grid grid-4 mb-4">
+          <div class="card">
+            <div class="text-soft" style="font-size:0.82rem;">${t('السعرات اليوم', 'Calories Today')}</div>
+            <div class="fw-700 mt-2" style="font-size:1.45rem;color:var(--primary);">${consumedKcal} <span class="text-soft" style="font-size:0.82rem;">/ ${targets.targetKcal}</span></div>
+            <div class="progress-bar mt-2"><div class="progress-fill" style="width:${pctKcal}%"></div></div>
+          </div>
+          <div class="card">
+            <div class="text-soft" style="font-size:0.82rem;">${t('البروتين', 'Protein')}</div>
+            <div class="fw-700 mt-2" style="font-size:1.45rem;">${consumedP} <span class="text-soft" style="font-size:0.82rem;">/ ${targets.proteinG} جم</span></div>
+            <div class="progress-bar mt-2"><div class="progress-fill" style="width:${Math.min(100, Math.round((consumedP / Math.max(1, targets.proteinG)) * 100))}%"></div></div>
+          </div>
+          <div class="card">
+            <div class="text-soft" style="font-size:0.82rem;">${t('المياه', 'Hydration')}</div>
+            <div class="fw-700 mt-2" style="font-size:1.45rem;">${state.water.today} <span class="text-soft" style="font-size:0.82rem;">/ ${state.water.target} أكواب</span></div>
+            <div class="progress-bar mt-2"><div class="progress-fill" style="width:${waterPct}%"></div></div>
+          </div>
+          <div class="card">
+            <div class="text-soft" style="font-size:0.82rem;">${t('العادات المنجزة', 'Habits Done')}</div>
+            <div class="fw-700 mt-2" style="font-size:1.45rem;">${doneHabits} <span class="text-soft" style="font-size:0.82rem;">/ ${state.habits.length}</span></div>
+            <div class="progress-bar mt-2"><div class="progress-fill" style="width:${Math.round((doneHabits / Math.max(1, state.habits.length)) * 100)}%"></div></div>
+          </div>
+        </div>
+
+        ${renderAdBanner(true)}
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="flex items-center justify-between mb-3">
+              <h3>${t('آخر الوجبات المسجلة', 'Recent Meals')}</h3>
+              <a href="#/app/diary" data-route="#/app/diary" class="text-primary fw-600" style="font-size:0.85rem;">${t('إدارة اليوميات', 'Open Diary')}</a>
+            </div>
+            ${todayMeals.length ? todayMeals.slice(0, 4).map(m => `
+              <div class="flex items-center justify-between" style="padding:10px 0;border-bottom:1px solid var(--border);">
+                <div>
+                  <div class="fw-600" style="font-size:0.93rem;">${esc(m.name)}</div>
+                  <div class="text-soft" style="font-size:0.8rem;">${esc(m.type)} • P:${m.p}g C:${m.c}g F:${m.f}g</div>
+                </div>
+                <span class="badge">${m.kcal} سعرة</span>
+              </div>`).join('') : `<p class="text-muted">${t('لا توجد وجبات مسجلة اليوم بعد.', 'No meals logged today.')}</p>`}
+          </div>
+
+          <div class="card">
+            <div class="flex items-center justify-between mb-3">
+              <h3>${t('وصفة اليوم المقترحة', 'Recipe of the Day')}</h3>
+              <a href="#/app/recipes" data-route="#/app/recipes" class="text-primary fw-600" style="font-size:0.85rem;">${t('كل الوصفات', 'All Recipes')}</a>
+            </div>
+            <div class="thumb ${RECIPES_DB[0].color}">
+              <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;width:fit-content;">${RECIPES_DB[0].time} • ${RECIPES_DB[0].kcal} سعرة</span>
+              <div class="fw-700 mt-2">${esc(RECIPES_DB[0].title)}</div>
+            </div>
+            <button class="btn btn-outline btn-sm mt-3" data-action="open-recipe" data-id="${RECIPES_DB[0].id}">${t('عرض المكونات وطريقة التحضير', 'View Ingredients & Steps')}</button>
+          </div>
+        </div>`;
+    }
+
+    function pagePlanner() {
+      const u = state.user;
+      const targets = calcNutritionTargets(u);
+      const plan = state.autoPlan;
+      const commonFoods = ['فول', 'بيض', 'دجاج', 'سمك', 'تونة', 'شوفان', 'جبن قريش', 'زبادي', 'أرز', 'بطاطس', 'عدس', 'مكسرات'];
+
+      return `
+        <div class="card mb-4">
+          <div class="flex items-center justify-between wrap gap-3 mb-3">
+            <div>
+              <h2><i data-lucide="wand-2" style="vertical-align:middle;"></i> ${t('محرك النظام الغذائي الآلي', 'Auto Diet Engine')}</h2>
+              <p class="text-muted" style="font-size:0.9rem;">${t('أدخل بياناتك وأسلوب يومك، وحدد ما تحب وما لا تحب، وسنبني لك خطة واضحة وبدائل فورية.', 'Enter your profile & preferences to generate an explainable meal plan.')}</p>
+            </div>
+            <span class="badge">${t('مجاني 100%', '100% Free')}</span>
+          </div>
+
+          <div class="alert alert-info mb-4">
+            <i data-lucide="info"></i>
+            <span>${t('معلومة علمية: لا يوجد نظام غذائي يغيّر الطول بعد اكتمال النمو. الخطة هنا تركز على أهداف واقعية وآمنة (إنقاص تدريجي للبالغين، ثبات، أو زيادة وزن صحية).', 'Realistic note: Diet cannot alter adult height. Plans focus on safe loss (adults), maintenance, or healthy gain.')}</span>
+          </div>
+
+          ${targets.minorNotice ? `<div class="alert alert-warn mb-4"><i data-lucide="shield-alert"></i><span>${esc(targets.minorNotice)}</span></div>` : ''}
+
+          <div class="grid grid-3">
+            <div class="field"><label>${t('السن (سنة)', 'Age')}</label><input class="input" type="number" id="pl-age" value="${safeNum(u.age, 22, 5, 110)}" min="5" max="110" /></div>
+            <div class="field"><label>${t('الطول (سم)', 'Height (cm)')}</label><input class="input" type="number" id="pl-height" value="${safeNum(u.height, 175, 90, 240)}" min="90" max="240" /></div>
+            <div class="field"><label>${t('الوزن (كجم)', 'Weight (kg)')}</label><input class="input" type="number" id="pl-weight" value="${safeNum(u.weight, 74, 20, 250)}" min="20" max="250" /></div>
+            <div class="field"><label>${t('النوع', 'Gender')}</label>
+              <select class="select" id="pl-gender">
+                <option value="male" ${u.gender === 'male' ? 'selected' : ''}>${t('ذكر', 'Male')}</option>
+                <option value="female" ${u.gender === 'female' ? 'selected' : ''}>${t('أنثى', 'Female')}</option>
+              </select>
+            </div>
+            <div class="field"><label>${t('طبيعة يومك ونشاطك', 'Lifestyle')}</label>
+              <select class="select" id="pl-lifestyle">
+                ${Object.entries(LIFESTYLE_MAP).map(([k, v]) => `<option value="${k}" ${u.lifestyle === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field"><label>${t('الهدف', 'Goal')}</label>
+              <select class="select" id="pl-goal">
+                <option value="maintain" ${u.goal === 'maintain' ? 'selected' : ''}>${t('ثبات الوزن وصحة عامة', 'Maintain Weight')}</option>
+                <option value="lose" ${u.goal === 'lose' ? 'selected' : ''} ${targets.isMinor ? 'disabled' : ''}>${t('إنقاص الوزن تدريجياً (للبالغين فقط)', 'Gradual Loss (Adults Only)')}</option>
+                <option value="gain" ${u.goal === 'gain' ? 'selected' : ''}>${t('زيادة الوزن وبناء كتلة', 'Healthy Weight Gain')}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="fw-600 mb-2" style="font-size:0.88rem;">${t('أكلات تحبها (نعطيها أولوية):', 'Foods you LIKE (prioritized):')}</div>
+            <div class="chip-group">
+              ${commonFoods.map(f => `<button class="chip ${(u.likes || []).includes(f) ? 'active' : ''}" data-action="toggle-like" data-food="${esc(f)}">${esc(f)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="fw-600 mb-2" style="font-size:0.88rem;">${t('أكلات لا تحبها أو لا تريدها (نستبعدها تلقائياً):', 'Foods you DISLIKE (excluded):')}</div>
+            <div class="chip-group">
+              ${commonFoods.map(f => `<button class="chip dislike ${(u.dislikes || []).includes(f) ? 'active' : ''}" data-action="toggle-dislike" data-food="${esc(f)}">${esc(f)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="mt-6 flex gap-3 wrap">
+            <button class="btn btn-primary btn-lg" data-action="generate-plan"><i data-lucide="sparkles"></i> ${t('ولّد خطتي الغذائية الآلية الآن', 'Generate My Auto Plan')}</button>
+            <button class="btn btn-secondary btn-lg" data-action="print-report"><i data-lucide="printer"></i> ${t('طباعة / حفظ PDF', 'Print / PDF')}</button>
+          </div>
+        </div>
+
+        ${plan ? `
+          <div class="card mb-4">
+            <div class="flex items-center justify-between wrap gap-2 mb-3">
+              <h3>${t('خطتك المخصصة المولّدة تلقائياً', 'Your Generated Custom Plan')}</h3>
+              <span class="badge">${t('تم التوليد', 'Generated')} ${esc(plan.generatedAt)}</span>
+            </div>
+            <div class="grid grid-4 mb-4">
+              <div class="card" style="padding:14px;background:var(--primary-soft);">
+                <div class="text-soft" style="font-size:0.78rem;">BMR / TDEE</div>
+                <div class="fw-700">${plan.targets.bmr} / ${plan.targets.tdee}</div>
+              </div>
+              <div class="card" style="padding:14px;background:var(--primary-soft);">
+                <div class="text-soft" style="font-size:0.78rem;">${t('الهدف اليومي', 'Target')}</div>
+                <div class="fw-700 text-primary" style="font-size:1.25rem;">${plan.targets.targetKcal} سعرة</div>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div class="text-soft" style="font-size:0.78rem;">${t('بروتين / كارب / دهون', 'Macros')}</div>
+                <div class="fw-700" style="font-size:0.95rem;">${plan.targets.proteinG}g / ${plan.targets.carbsG}g / ${plan.targets.fatG}g</div>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div class="text-soft" style="font-size:0.78rem;">${t('المياه المقترحة', 'Water')}</div>
+                <div class="fw-700">${state.water.target} ${t('أكواب/يوم', 'cups/day')}</div>
+              </div>
+            </div>
+
+            <div class="alert alert-info mb-4" style="flex-direction:column;gap:4px;">
+              <strong>${t('لماذا تم اختيار هذه الأرقام والوجبات لك؟', 'Why this plan was chosen for you:')}</strong>
+              ${plan.reasons.map(r => `<div>• ${esc(r)}</div>`).join('')}
+            </div>
+
+            <div class="grid grid-2">
+              ${plan.meals.map(m => `
+                <div class="card" style="padding:16px;">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="badge">${esc(m.slot)} (~${m.pct}%)</span>
+                    <button class="btn btn-secondary btn-sm" data-action="log-food" data-id="${m.item.id}">+ ${t('أضف لليوميات', 'Log')}</button>
+                  </div>
+                  <div class="fw-700" style="font-size:1.05rem;">${esc(m.item.ar)}</div>
+                  <div class="text-soft" style="font-size:0.84rem;margin-top:3px;">${m.item.kcal} سعرة • P:${m.item.p}g C:${m.item.c}g F:${m.item.f}g</div>
+                  <div class="text-muted mt-2" style="font-size:0.85rem;"><strong>${t('البديل المقترح:', 'Swap:')}</strong> ${esc(m.item.swap)}</div>
+                  <button class="btn btn-ghost btn-sm mt-2" style="padding-inline:0;color:var(--primary);" data-action="open-food" data-id="${m.item.id}">${t('عرض طريقة التحضير ←', 'View prep steps →')}</button>
+                </div>`).join('')}
+            </div>
+          </div>` : ''}
+
+        <div class="card">
+          <h3 class="mb-3">${t('الجدول الأسبوعي المقترح (السبت - الجمعة)', 'Weekly Meal Planner')}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>${t('اليوم', 'Day')}</th><th>${t('الإفطار', 'Breakfast')}</th><th>${t('الغداء', 'Lunch')}</th><th>${t('العشاء', 'Dinner')}</th></tr></thead>
+              <tbody>
+                ${Object.entries(state.planner).map(([day, m]) => `
+                  <tr><td class="fw-700">${esc(day)}</td><td>${esc(m.breakfast)}</td><td>${esc(m.lunch)}</td><td>${esc(m.dinner)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function pageFoods() {
+      const cats = ['الكل', 'مصري وعربي', 'لحوم وبيض', 'أسماك', 'ألبان', 'حبوب وبقوليات', 'خضروات وفواكه'];
+      const q = (state.foodSearch || '').trim().toLowerCase();
+      const filtered = FOODS_DB.filter(f => {
+        const matchCat = state.foodCat === 'الكل' || f.cat === state.foodCat;
+        const matchQ = !q || f.ar.toLowerCase().includes(q) || f.en.toLowerCase().includes(q) || (f.tags || []).some(tg => tg.includes(q));
+        return matchCat && matchQ;
+      });
+      return `
+        <div class="card mb-4">
+          <div class="flex items-center gap-3 wrap">
+            <input class="input" id="food-search-input" style="flex:1;min-width:220px;" placeholder="${t('ابحث عن أي طعام مصري أو عربي (مثال: فول، دجاج، سمك، شوفان)...', 'Search foods...')}" value="${esc(state.foodSearch)}" />
+          </div>
+          <div class="chip-group mt-3">
+            ${cats.map(c => `<button class="chip ${state.foodCat === c ? 'active' : ''}" data-action="set-food-cat" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid grid-3">
+          ${filtered.map(f => `
+            <div class="card card-hover" style="padding:14px;">
+              <div class="thumb ${f.color}" style="height:110px;">
+                <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;width:fit-content;">${esc(f.cat)}</span>
+                <div class="fw-700 mt-2">${esc(t(f.ar, f.en))}</div>
+              </div>
+              <div class="text-soft mt-2" style="font-size:0.82rem;">${esc(f.unit)}</div>
+              <div class="flex items-center justify-between mt-2" style="font-size:0.88rem;">
+                <span class="fw-700 text-primary">${f.kcal} سعرة</span>
+                <span>P:${f.p}g • C:${f.c}g • F:${f.f}g</span>
+              </div>
+              <div class="text-muted mt-2" style="font-size:0.82rem;"><strong>${t('البديل:', 'Swap:')}</strong> ${esc(f.swap)}</div>
+              <div class="flex gap-2 mt-3">
+                <button class="btn btn-primary btn-sm" style="flex:1;" data-action="log-food" data-id="${f.id}">+ ${t('لليوميات', 'Log')}</button>
+                <button class="btn btn-secondary btn-sm" data-action="open-food" data-id="${f.id}">${t('التحضير', 'Prep')}</button>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function pageRecipes() {
+      return `
+        <div class="grid grid-2">
+          ${RECIPES_DB.map(r => {
+            const isFav = (state.favorites || []).includes(r.id);
+            return `
+              <div class="card card-hover">
+                <div class="thumb ${r.color}">
+                  <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;width:fit-content;">${esc(r.cat)} • ${esc(r.time)} • ${esc(r.diff)}</span>
+                  <div class="fw-700 mt-2" style="font-size:1.15rem;">${esc(t(r.title, r.en))}</div>
+                </div>
+                <p class="text-muted mt-3" style="font-size:0.9rem;">${esc(r.desc)}</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="fw-700 text-primary">${r.kcal} سعرة / حصة</span>
+                  <div class="flex gap-2">
+                    <button class="btn btn-secondary btn-sm" data-action="toggle-fav" data-id="${r.id}">${isFav ? '❤️ محفوظة' : '🤍 حفظ'}</button>
+                    <button class="btn btn-primary btn-sm" data-action="open-recipe" data-id="${r.id}">${t('عرض الوصفة', 'View')}</button>
+                  </div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function pageDiary() {
+      const todayMeals = state.meals.filter(m => m.date === todayStr());
+      const total = todayMeals.reduce((s, m) => ({ kcal: s.kcal + m.kcal, p: s.p + m.p, c: s.c + m.c, f: s.f + m.f }), { kcal: 0, p: 0, c: 0, f: 0 });
+      return `
+        <div class="card mb-4">
+          <h3 class="mb-3">${t('إضافة وجبة سريعة لليوم', 'Quick Add Meal')}</h3>
+          <div class="grid grid-4">
+            <input class="input" id="meal-name" placeholder="${t('اسم الوجبة', 'Meal name')}" />
+            <input class="input" id="meal-kcal" type="number" min="0" placeholder="${t('السعرات', 'Calories')}" />
+            <select class="select" id="meal-type">
+              <option value="breakfast">${t('إفطار', 'Breakfast')}</option>
+              <option value="lunch">${t('غداء', 'Lunch')}</option>
+              <option value="dinner">${t('عشاء', 'Dinner')}</option>
+              <option value="snack">${t('سناك', 'Snack')}</option>
+            </select>
+            <button class="btn btn-primary" data-action="add-custom-meal">+ ${t('إضافة', 'Add')}</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="flex items-center justify-between wrap gap-2 mb-3">
+            <h3>${t('سجل وجبات اليوم', 'Today Log')} (${todayStr()})</h3>
+            <span class="badge">${total.kcal} سعرة • P:${total.p}g C:${total.c}g F:${total.f}g</span>
+          </div>
+          ${todayMeals.length ? todayMeals.map(m => `
+            <div class="flex items-center justify-between" style="padding:12px 0;border-bottom:1px solid var(--border);">
+              <div>
+                <div class="fw-600">${esc(m.name)}</div>
+                <div class="text-soft" style="font-size:0.82rem;">${esc(m.type)} • ${m.kcal} سعرة</div>
+              </div>
+              <button class="btn btn-danger btn-sm" data-action="del-meal" data-id="${esc(m.id)}">${t('حذف', 'Delete')}</button>
+            </div>`).join('') : `<p class="text-muted">${t('لا توجد وجبات اليوم بعد. يمكنك الإضافة من هنا أو من صفحة الأطعمة.', 'No meals logged today.')}</p>`}
+        </div>`;
+    }
+
+    function pageWater() {
+      const pct = Math.min(100, Math.round((state.water.today / Math.max(1, state.water.target)) * 100));
+      return `
+        <div class="card" style="max-width:560px;margin:0 auto;text-align:center;">
+          <div class="brand-icon" style="margin:0 auto 14px;width:54px;height:54px;border-radius:16px;"><i data-lucide="droplets"></i></div>
+          <h2>${t('متابعة شرب المياه', 'Water Tracker')}</h2>
+          <div class="fw-700 mt-3" style="font-size:2.6rem;color:var(--primary);">${state.water.today} <span class="text-soft" style="font-size:1.1rem;">/ ${state.water.target}</span></div>
+          <div class="progress-bar mt-4" style="height:14px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="flex justify-center gap-3 mt-6">
+            <button class="btn btn-secondary btn-lg" data-action="water-sub">- 1</button>
+            <button class="btn btn-primary btn-lg" data-action="water-add">+ 1 ${t('كوب (250 مل)', 'Cup')}</button>
+          </div>
+          <button class="btn btn-ghost btn-sm mt-4" data-action="req-notif"><i data-lucide="bell"></i> ${t('تفعيل إشعار تذكير المياه', 'Enable Water Notification')}</button>
+        </div>`;
+    }
+
+    function pageActivity() {
+      return `
+        <div class="card mb-4">
+          <h3 class="mb-3">${t('تسجيل نشاط بدني', 'Log Activity')}</h3>
+          <div class="grid grid-3">
+            <input class="input" id="act-name" placeholder="${t('النشاط (مشي، جيم، جري، سباحة...)', 'Activity')}" />
+            <input class="input" id="act-min" type="number" min="1" placeholder="${t('المدة بالدقائق', 'Minutes')}" />
+            <button class="btn btn-primary" data-action="add-activity">+ ${t('تسجيل النشاط', 'Save')}</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="mb-3">${t('سجل الأنشطة', 'Activity Log')}</h3>
+          ${state.activities.map(a => `
+            <div class="flex items-center justify-between" style="padding:10px 0;border-bottom:1px solid var(--border);">
+              <div><div class="fw-600">${esc(a.name)}</div><div class="text-soft" style="font-size:0.82rem;">${esc(a.date)}</div></div>
+              <span class="badge">${a.minutes} ${t('دقيقة', 'min')}</span>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function pageSleep() {
+      return `
+        <div class="card mb-4">
+          <h3 class="mb-3">${t('تسجيل النوم', 'Log Sleep')}</h3>
+          <div class="grid grid-3">
+            <input class="input" id="sl-hours" type="number" step="0.5" min="1" max="16" placeholder="${t('عدد الساعات', 'Hours')}" value="7.5" />
+            <select class="select" id="sl-quality">
+              <option value="ممتاز">${t('ممتاز', 'Great')}</option>
+              <option value="جيد" selected>${t('جيد', 'Good')}</option>
+              <option value="متقطع">${t('متقطع', 'Poor')}</option>
+            </select>
+            <button class="btn btn-primary" data-action="add-sleep">+ ${t('حفظ', 'Save')}</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="mb-3">${t('سجل النوم الأخير', 'Sleep History')}</h3>
+          ${state.sleep.map(s => `
+            <div class="flex items-center justify-between" style="padding:10px 0;border-bottom:1px solid var(--border);">
+              <span>${esc(s.date)}</span>
+              <span class="badge">${s.hours} ${t('ساعات', 'hrs')} • ${esc(s.quality)}</span>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function pageHabits() {
+      return `
+        <div class="card">
+          <h3 class="mb-3">${t('العادات اليومية الصحية', 'Daily Habits')}</h3>
+          <div class="grid" style="gap:10px;">
+            ${state.habits.map(h => `
+              <label class="flex items-center gap-3 card" style="padding:14px;cursor:pointer;">
+                <input type="checkbox" ${h.done ? 'checked' : ''} data-action="toggle-habit" data-id="${esc(h.id)}" style="width:18px;height:18px;accent-color:var(--primary);" />
+                <span class="${h.done ? 'text-soft' : 'fw-600'}" style="${h.done ? 'text-decoration:line-through;' : ''}">${esc(h.title)}</span>
+              </label>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function pageReports() {
+      const targets = calcNutritionTargets(state.user);
+      const totalKcal = state.meals.reduce((s, m) => s + safeNum(m.kcal), 0);
+      const totalMin = state.activities.reduce((s, a) => s + safeNum(a.minutes), 0);
+      return `
+        <div class="card mb-4">
+          <div class="flex items-center justify-between wrap gap-2">
+            <div>
+              <h2>${t('ملخص التقارير والبيانات', 'Health Reports & Export')}</h2>
+              <p class="text-muted" style="font-size:0.9rem;">${t('تقرير جاهز للطباعة أو الحفظ كـ PDF / JSON.', 'Printable report and JSON backup.')}</p>
+            </div>
+            <div class="flex gap-2 no-print">
+              <button class="btn btn-secondary btn-sm" data-action="export-json"><i data-lucide="download"></i> ${t('تصدير JSON', 'Export JSON')}</button>
+              <button class="btn btn-primary btn-sm" data-action="print-report"><i data-lucide="printer"></i> ${t('طباعة التقرير', 'Print')}</button>
+            </div>
+          </div>
+          <div class="grid grid-4 mt-4">
+            <div class="card" style="padding:14px;"><div class="text-soft" style="font-size:0.8rem;">${t('هدف السعرات', 'Target')}</div><div class="fw-700">${targets.targetKcal}</div></div>
+            <div class="card" style="padding:14px;"><div class="text-soft" style="font-size:0.8rem;">${t('إجمالي المسجل', 'Logged kcal')}</div><div class="fw-700">${totalKcal}</div></div>
+            <div class="card" style="padding:14px;"><div class="text-soft" style="font-size:0.8rem;">${t('دقائق النشاط', 'Activity min')}</div><div class="fw-700">${totalMin}</div></div>
+            <div class="card" style="padding:14px;"><div class="text-soft" style="font-size:0.8rem;">${t('المياه اليوم', 'Water')}</div><div class="fw-700">${state.water.today} / ${state.water.target}</div></div>
+          </div>
+        </div>`;
+    }
+
+    function pageArticles() {
+      return `
+        <div class="grid grid-2">
+          ${ARTICLES_DB.map(a => `
+            <div class="card card-hover">
+              <div class="thumb ${a.color}" style="height:120px;">
+                <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;width:fit-content;">${esc(a.cat)} • ${esc(a.readTime)}</span>
+                <div class="fw-700 mt-2">${esc(t(a.title, a.en))}</div>
+              </div>
+              <p class="text-muted mt-3" style="font-size:0.9rem;">${esc(a.summary)}</p>
+              <button class="btn btn-primary btn-sm mt-3" data-action="open-article" data-id="${a.id}">${t('قراءة المقال', 'Read Article')}</button>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function pageFavorites() {
+      const favs = RECIPES_DB.filter(r => (state.favorites || []).includes(r.id));
+      return favs.length ? `<div class="grid grid-2">${favs.map(r => `
+        <div class="card">
+          <h3>${esc(r.title)}</h3>
+          <p class="text-muted mt-2">${esc(r.desc)}</p>
+          <div class="flex gap-2 mt-3">
+            <button class="btn btn-primary btn-sm" data-action="open-recipe" data-id="${r.id}">${t('عرض الوصفة', 'View')}</button>
+            <button class="btn btn-danger btn-sm" data-action="toggle-fav" data-id="${r.id}">${t('إزالة', 'Remove')}</button>
+          </div>
+        </div>`).join('')}</div>` : `<div class="card" style="text-align:center;padding:40px;"><p class="text-muted">${t('لا توجد وصفات محفوظة في المفضلة بعد.', 'No favorite recipes yet.')}</p><a href="#/app/recipes" data-route="#/app/recipes" class="btn btn-primary btn-sm mt-3">${t('تصفح الوصفات', 'Browse Recipes')}</a></div>`;
+    }
+
+    function pageSettings() {
+      const u = state.user;
+      return `
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 class="mb-3">${t('الملف الشخصي والهوية', 'Profile')}</h3>
+            <div class="field mb-3"><label>${t('الاسم', 'Name')}</label><input class="input" id="set-name" value="${esc(u.name)}" /></div>
+            <div class="field mb-3"><label>${t('السن (سنة)', 'Age')}</label><input class="input" id="set-age" type="number" value="${safeNum(u.age, 22, 5, 110)}" /></div>
+            <div class="field mb-3"><label>${t('هدف أكواب المياه اليومي', 'Daily Water Target')}</label><input class="input" id="set-water" type="number" min="4" max="20" value="${safeNum(state.water.target, 8, 4, 20)}" /></div>
+            <button class="btn btn-primary" data-action="save-settings">${t('حفظ التغييرات', 'Save Changes')}</button>
+          </div>
+
+          <div class="card">
+            <h3 class="mb-3">${t('الربط السحابي (Supabase اختياري)', 'Cloud Sync (Optional Supabase)')}</h3>
+            <p class="text-muted mb-3" style="font-size:0.86rem;">${t('يعمل الموقع حالياً بحفظ محلي آمن (sehhaty_pro_v4). لا تضع أبداً مفتاح service_role في المتصفح؛ استخدم فقط anon key المحمي بسياسات RLS.', 'Data is saved locally under sehhaty_pro_v4. Never paste service_role keys; use only RLS-protected anon key.')}</p>
+            <div class="field mb-3"><label>SUPABASE URL</label><input class="input" id="sb-url" value="${esc(state.supabase.url)}" placeholder="https://xxx.supabase.co" /></div>
+            <div class="field mb-3"><label>ANON KEY (Public)</label><input class="input" id="sb-key" value="${esc(state.supabase.anonKey)}" placeholder="eyJ..." /></div>
+            <button class="btn btn-secondary" data-action="save-supabase">${t('حفظ إعدادات الربط', 'Save Connection')}</button>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <h3 class="mb-3">${t('النسخ الاحتياطي والخصوصية', 'Backup & Privacy')}</h3>
+          <div class="flex gap-3 wrap">
+            <button class="btn btn-secondary" data-action="export-json"><i data-lucide="download"></i> ${t('تصدير بياناتي (JSON)', 'Export JSON')}</button>
+            <button class="btn btn-danger" data-action="reset-data"><i data-lucide="trash-2"></i> ${t('مسح البيانات المحلية', 'Clear Local Data')}</button>
+          </div>
+        </div>`;
+    }
+
+    /* ============================================================
+       10. ADMIN DASHBOARD (#/admin)
+       ============================================================ */
+    function renderAdmin() {
+      return `
+        <div class="app-shell">
+          <aside class="sidebar admin-sidebar" id="app-sidebar">
+            ${renderBrand(true)}
+            <nav class="sidebar-nav">
+              <a href="#/admin" data-route="#/admin" class="nav-item active"><i data-lucide="bar-chart-3"></i><span>${t('إحصائيات وإدارة الإعلانات', 'Overview & Ads')}</span></a>
+              <a href="#/app/dashboard" data-route="#/app/dashboard" class="nav-item"><i data-lucide="arrow-right"></i><span>${t('العودة للمنصة', 'Back to App')}</span></a>
+              <a href="#/landing" data-route="#/landing" class="nav-item"><i data-lucide="home"></i><span>${t('الصفحة الافتتاحية', 'Landing Page')}</span></a>
+            </nav>
+          </aside>
+          <div class="app-main">
+            <header class="app-topbar">
+              <div class="flex items-center gap-2">
+                <button class="btn btn-ghost btn-sm" data-action="toggle-sidebar"><i data-lucide="menu"></i></button>
+                <span class="fw-700">SEHTAK Admin Dashboard</span>
+              </div>
+              <span class="badge badge-warn">${t('إدارة محلية — الأمان الفعلي يتطلب Supabase Auth + RLS', 'Local Demo — Real RBAC requires Supabase RLS')}</span>
+            </header>
+            <main class="app-content">
+              <div class="grid grid-4 mb-4">
+                <div class="card"><div class="text-soft" style="font-size:0.8rem;">${t('الأطعمة في القاعدة', 'Foods')}</div><div class="fw-700" style="font-size:1.5rem;">${FOODS_DB.length}</div></div>
+                <div class="card"><div class="text-soft" style="font-size:0.8rem;">${t('الوصفات', 'Recipes')}</div><div class="fw-700" style="font-size:1.5rem;">${RECIPES_DB.length}</div></div>
+                <div class="card"><div class="text-soft" style="font-size:0.8rem;">${t('المقالات', 'Articles')}</div><div class="fw-700" style="font-size:1.5rem;">${ARTICLES_DB.length}</div></div>
+                <div class="card"><div class="text-soft" style="font-size:0.8rem;">${t('الوجبات المسجلة محلياً', 'Logged Meals')}</div><div class="fw-700" style="font-size:1.5rem;">${state.meals.length}</div></div>
+              </div>
+
+              <div class="card">
+                <h3 class="mb-3">${t('إدارة الإعلان الداخلي (يتحدث فوراً في الصفحة الرئيسية والداشبورد)', 'Internal Ad Manager')}</h3>
+                <label class="flex items-center gap-2 mb-3">
+                  <input type="checkbox" id="ad-enabled" ${state.ads.enabled ? 'checked' : ''} />
+                  <span class="fw-600">${t('تفعيل عرض الإعلان الداخلي', 'Enable internal ad banner')}</span>
+                </label>
+                <div class="field mb-3"><label>${t('عنوان الإعلان', 'Headline')}</label><input class="input" id="ad-headline" value="${esc(state.ads.headline)}" /></div>
+                <div class="field mb-3"><label>${t('نص الإعلان', 'Body')}</label><textarea class="textarea" id="ad-body">${esc(state.ads.body)}</textarea></div>
+                <div class="field mb-3"><label>${t('نص الزر', 'CTA Label')}</label><input class="input" id="ad-cta" value="${esc(state.ads.cta)}" /></div>
+                <button class="btn btn-primary" data-action="save-ad">${t('حفظ ونشر الإعلان', 'Save Ad')}</button>
+              </div>
+            </main>
+          </div>
+        </div>`;
+    }
+
+    /* ============================================================
+       11. ROUTER & RENDER
+       ============================================================ */
+    function render() {
+      applyThemeAndLang();
+      const root = document.getElementById('root');
+      const r = state.route || '#/landing';
+
+      if (r === '#/landing' || r === '' || r === '#/') {
+        root.innerHTML = renderLanding();
+      } else if (r === '#/admin') {
+        root.innerHTML = renderAdmin();
+      } else {
+        const routes = {
+          '#/app/dashboard': [pageDashboard, t('الرئيسية', 'Dashboard')],
+          '#/app/diary':     [pageDiary, t('يومياتي الغذائية', 'Food Diary')],
+          '#/app/foods':     [pageFoods, t('الأطعمة وطرق التحضير', 'Foods & Prep')],
+          '#/app/recipes':   [pageRecipes, t('الوصفات الصحية', 'Recipes')],
+          '#/app/water':     [pageWater, t('متابعة المياه', 'Water Tracker')],
+          '#/app/activity':  [pageActivity, t('النشاط البدني', 'Activity')],
+          '#/app/sleep':     [pageSleep, t('النوم', 'Sleep')],
+          '#/app/habits':    [pageHabits, t('العادات الصحية', 'Habits')],
+          '#/app/planner':   [pagePlanner, t('النظام الغذائي الآلي', 'Auto Diet Planner')],
+          '#/app/reports':   [pageReports, t('التقارير', 'Reports')],
+          '#/app/articles':  [pageArticles, t('المقالات والنصائح', 'Articles')],
+          '#/app/favorites': [pageFavorites, t('المفضلة', 'Favorites')],
+          '#/app/settings':  [pageSettings, t('إعدادات الحساب', 'Settings')]
+        };
+        const match = routes[r] || [pageDashboard, t('الرئيسية', 'Dashboard')];
+        root.innerHTML = renderAppShell(match[0](), match[1]);
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function navigate(route) {
+      state.route = route;
+      if (window.location.hash !== route) window.location.hash = route;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       12. CENTRAL EVENT DELEGATION (Guaranteed Every Button Works)
+       ============================================================ */
+    document.addEventListener('click', (e) => {
+      const routeEl = e.target.closest('[data-route]');
+      if (routeEl) {
+        e.preventDefault();
+        navigate(routeEl.getAttribute('data-route'));
+        return;
+      }
+
+      const actEl = e.target.closest('[data-action]');
+      if (!actEl) return;
+      const action = actEl.getAttribute('data-action');
+      const id = actEl.getAttribute('data-id');
+
+      if (action === 'toggle-lang') {
+        state.lang = state.lang === 'en' ? 'ar' : 'en';
+        saveState(); render();
+        toast(state.lang === 'en' ? 'Switched to English' : 'تم التحويل إلى العربية');
+      }
+      else if (action === 'toggle-theme') {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState(); render();
+      }
+      else if (action === 'toggle-sidebar') {
+        document.getElementById('app-sidebar')?.classList.toggle('open');
+      }
+      else if (action === 'close-sidebar') {
+        document.getElementById('app-sidebar')?.classList.remove('open');
+      }
+      else if (action === 'close-modal') {
+        closeModal();
+      }
+      else if (action === 'toggle-faq') {
+        actEl.closest('.faq-item')?.classList.toggle('open');
+      }
+      else if (action === 'water-add') {
+        state.water.today = safeNum(state.water.today + 1, 1, 0, 40);
+        saveState(); render(); toast('تم إضافة كوب مياه 💧');
+      }
+      else if (action === 'water-sub') {
+        state.water.today = safeNum(state.water.today - 1, 0, 0, 40);
+        saveState(); render();
+      }
+      else if (action === 'req-notif') {
+        if ('Notification' in window) {
+          Notification.requestPermission().then(p => toast(p === 'granted' ? 'تم تفعيل الإشعارات بنجاح' : 'تم رفض الإشعارات من المتصفح', p === 'granted' ? 'success' : 'error'));
+        } else {
+          toast('المتصفح لا يدعم الإشعارات المحلية', 'error');
+        }
+      }
+      else if (action === 'set-food-cat') {
+        state.foodCat = actEl.getAttribute('data-cat');
+        render();
+      }
+      else if (action === 'log-food') {
+        const f = FOODS_DB.find(x => x.id === id);
+        if (f) {
+          state.meals.unshift({ id: 'm_' + Date.now(), date: todayStr(), type: 'lunch', name: f.ar, kcal: f.kcal, p: f.p, c: f.c, f: f.f });
+          saveState(); render(); toast(`تم إضافة «${f.ar}» إلى يومياتك`);
+        }
+      }
+      else if (action === 'open-food') {
+        const f = FOODS_DB.find(x => x.id === id);
+        if (f) {
+          openModal(`
+            <div class="flex justify-between items-center mb-3">
+              <h3>${esc(f.ar)}</h3>
+              <button class="btn btn-ghost btn-sm" data-action="close-modal">✕</button>
+            </div>
+            <div class="badge mb-3">${esc(f.cat)} • ${f.kcal} سعرة / ${esc(f.unit)}</div>
+            <div class="text-soft mb-3" style="font-size:0.9rem;">البروتين: ${f.p} جم | الكربوهيدرات: ${f.c} جم | الدهون: ${f.f} جم | الألياف: ${f.fiber} جم</div>
+            <h4 class="mb-2">طريقة التحضير المختصرة:</h4>
+            <ol style="padding-inline-start:20px;margin-bottom:14px;color:var(--text-muted);">${f.prep.map(s => `<li style="margin-bottom:6px;">${esc(s)}</li>`).join('')}</ol>
+            <div class="alert alert-info mb-4"><strong>البديل المقترح:</strong> <span>${esc(f.swap)}</span></div>
+            <button class="btn btn-primary" style="width:100%;" data-action="log-food" data-id="${f.id}">+ إضافة إلى يومياتي</button>
+          `);
+        }
+      }
+      else if (action === 'open-recipe') {
+        const r = RECIPES_DB.find(x => x.id === id);
+        if (r) {
+          openModal(`
+            <div class="flex justify-between items-center mb-3">
+              <h3>${esc(r.title)}</h3>
+              <button class="btn btn-ghost btn-sm" data-action="close-modal">✕</button>
+            </div>
+            <div class="badge mb-3">${esc(r.time)} • ${r.kcal} سعرة / حصة • ${esc(r.diff)}</div>
+            <h4 class="mb-2">المكونات:</h4>
+            <ul style="padding-inline-start:20px;margin-bottom:14px;color:var(--text-muted);">${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+            <h4 class="mb-2">خطوات التحضير:</h4>
+            <ol style="padding-inline-start:20px;color:var(--text-muted);">${r.steps.map(s => `<li style="margin-bottom:6px;">${esc(s)}</li>`).join('')}</ol>
+          `);
+        }
+      }
+      else if (action === 'open-article') {
+        const a = ARTICLES_DB.find(x => x.id === id);
+        if (a) {
+          openModal(`
+            <div class="flex justify-between items-center mb-3">
+              <span class="badge">${esc(a.cat)} • ${esc(a.readTime)}</span>
+              <button class="btn btn-ghost btn-sm" data-action="close-modal">✕</button>
+            </div>
+            <h3 class="mb-3">${esc(a.title)}</h3>
+            ${a.body.map(p => `<p class="text-muted mb-3" style="line-height:1.8;">${esc(p)}</p>`).join('')}
+          `);
+        }
+      }
+      else if (action === 'toggle-fav') {
+        const favs = new Set(state.favorites || []);
+        if (favs.has(id)) { favs.delete(id); toast('تمت الإزالة من المفضلة'); }
+        else { favs.add(id); toast('تم الحفظ في المفضلة ❤️'); }
+        state.favorites = [...favs];
+        saveState(); render();
+      }
+      else if (action === 'add-custom-meal') {
+        const name = document.getElementById('meal-name')?.value.trim();
+        const kcal = safeNum(document.getElementById('meal-kcal')?.value, 0, 0, 5000);
+        const type = document.getElementById('meal-type')?.value || 'lunch';
+        if (!name) return toast('اكتب اسم الوجبة أولاً', 'error');
+        state.meals.unshift({ id: 'm_' + Date.now(), date: todayStr(), type, name, kcal, p: 0, c: 0, f: 0 });
+        saveState(); render(); toast('تمت إضافة الوجبة بنجاح');
+      }
+      else if (action === 'del-meal') {
+        state.meals = state.meals.filter(m => m.id !== id);
+        saveState(); render(); toast('تم حذف الوجبة');
+      }
+      else if (action === 'add-activity') {
+        const name = document.getElementById('act-name')?.value.trim();
+        const minutes = safeNum(document.getElementById('act-min')?.value, 20, 1, 600);
+        if (!name) return toast('اكتب اسم النشاط', 'error');
+        state.activities.unshift({ id: 'ac_' + Date.now(), date: todayStr(), name, minutes });
+        saveState(); render(); toast('تم تسجيل النشاط الرياضي 💪');
+      }
+      else if (action === 'add-sleep') {
+        const hours = safeNum(document.getElementById('sl-hours')?.value, 7.5, 1, 16);
+        const quality = document.getElementById('sl-quality')?.value || 'جيد';
+        state.sleep.unshift({ id: 'sl_' + Date.now(), date: todayStr(), hours, quality });
+        saveState(); render(); toast('تم تسجيل النوم 🌙');
+      }
+      else if (action === 'toggle-habit') {
+        const h = state.habits.find(x => x.id === id);
+        if (h) { h.done = !h.done; saveState(); render(); }
+      }
+      else if (action === 'toggle-like') {
+        const f = actEl.getAttribute('data-food');
+        const set = new Set(state.user.likes || []);
+        if (set.has(f)) set.delete(f); else { set.add(f); state.user.dislikes = (state.user.dislikes || []).filter(x => x !== f); }
+        state.user.likes = [...set]; saveState(); render();
+      }
+      else if (action === 'toggle-dislike') {
+        const f = actEl.getAttribute('data-food');
+        const set = new Set(state.user.dislikes || []);
+        if (set.has(f)) set.delete(f); else { set.add(f); state.user.likes = (state.user.likes || []).filter(x => x !== f); }
+        state.user.dislikes = [...set]; saveState(); render();
+      }
+      else if (action === 'generate-plan') {
+        state.user.age = safeNum(document.getElementById('pl-age')?.value, 22, 5, 110);
+        state.user.height = safeNum(document.getElementById('pl-height')?.value, 175, 90, 240);
+        state.user.weight = safeNum(document.getElementById('pl-weight')?.value, 74, 20, 250);
+        state.user.gender = document.getElementById('pl-gender')?.value || 'male';
+        state.user.lifestyle = document.getElementById('pl-lifestyle')?.value || 'student';
+        state.user.goal = document.getElementById('pl-goal')?.value || 'maintain';
+        state.autoPlan = generateAutoPlan(state.user);
+        saveState(); render(); toast('تم توليد خطتك الغذائية الآلية بنجاح ✨');
+      }
+      else if (action === 'save-settings') {
+        state.user.name = document.getElementById('set-name')?.value.trim() || 'مستخدم صحتك';
+        state.user.age = safeNum(document.getElementById('set-age')?.value, 22, 5, 110);
+        state.water.target = safeNum(document.getElementById('set-water')?.value, 8, 4, 20);
+        saveState(); render(); toast('تم حفظ إعدادات الحساب');
+      }
+      else if (action === 'save-supabase') {
+        state.supabase.url = document.getElementById('sb-url')?.value.trim() || '';
+        state.supabase.anonKey = document.getElementById('sb-key')?.value.trim() || '';
+        saveState(); toast('تم حفظ إعدادات الربط السحابي محلياً');
+      }
+      else if (action === 'save-ad') {
+        state.ads.enabled = !!document.getElementById('ad-enabled')?.checked;
+        state.ads.headline = document.getElementById('ad-headline')?.value.trim() || state.ads.headline;
+        state.ads.body = document.getElementById('ad-body')?.value.trim() || state.ads.body;
+        state.ads.cta = document.getElementById('ad-cta')?.value.trim() || state.ads.cta;
+        saveState(); toast('تم تحديث الإعلان الداخلي بنجاح');
+      }
+      else if (action === 'export-json') {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `sehtak-backup-${todayStr()}.json`;
+        a.click();
+        toast('تم تحميل نسخة احتياطية JSON');
+      }
+      else if (action === 'print-report') {
+        window.print();
+      }
+      else if (action === 'reset-data') {
+        if (confirm('هل أنت متأكد من مسح جميع البيانات المحلية؟')) {
+          localStorage.removeItem(STORAGE_KEY);
+          state = defaultState();
+          render(); toast('تم إعادة تعيين البيانات المحلية');
+        }
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.id === 'food-search-input') {
+        state.foodSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const el = document.getElementById('food-search-input');
+        if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash || '#/landing';
+      if (h !== state.route) { state.route = h; render(); }
+    });
+
+    if (window.location.hash && window.location.hash.startsWith('#/')) {
+      state.route = window.location.hash;
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>
